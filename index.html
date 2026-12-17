@@ -327,15 +327,15 @@
             <div class="max-w-4xl mx-auto bg-white dark:bg-gray-800 rounded-xl p-6 md:p-8 border border-gray-200 dark:border-gray-700 transition-all duration-300 hover:shadow-2xl hover:-translate-y-1 dark:hover:shadow-pink-500/20">
                 <div class="flex items-center gap-4 mb-3">
                     <span class="px-3 py-1 bg-pink-100 dark:bg-pink-900/30 text-pink-600 dark:text-pink-400 rounded-full text-xs font-bold uppercase tracking-widest">Featured Article</span>
-                    <span id="latest-insight-date" class="text-gray-500 text-sm"><i class="far fa-calendar-alt"></i> Dec 10, 2025</span>
+                    <span id="latest-insight-date" class="text-gray-500 text-sm"><i class="far fa-calendar-alt"></i> December 17, 2026</span>
                 </div>
                 <h4 id="latest-insight-title" class="text-2xl font-bold text-gray-900 dark:text-white mb-4">
-                    Why Fuzzing is NOT Just for Linux: Windows Fuzzing with Custom Instrumentation
+                    <a href="blog/mparivahan-ghostx-campaign-analysis.html" class="hover:text-blue-500 dark:hover:text-blue-400 transition-colors">The mParivahan Fraud Machine: A Campaign Analysis</a>
                 </h4>
                 <p id="latest-insight-summary" class="text-gray-600 dark:text-gray-400 mb-6">
-                    A deep dive into setting up advanced fuzzing environments for closed-source Windows applications, bypassing common hurdles, and achieving high coverage.
+                    Nine-week analysis of the mParivahan fraud campaign: 416 catalogued malicious samples, four loader families broken, a leaked builder pipeline, and a Firebase C2 economy.
                 </p>
-                <a id="latest-insight-link" href="blog.html#featuredSection" class="text-pink-500 dark:text-pink-400 font-semibold text-sm mt-3 block hover:text-pink-400 dark:hover:text-pink-300">
+                <a id="latest-insight-link" href="blog/mparivahan-ghostx-campaign-analysis.html" class="text-pink-500 dark:text-pink-400 font-semibold text-sm mt-3 block hover:text-pink-400 dark:hover:text-pink-300">
                     Continue Reading <i class="fas fa-arrow-right ml-1"></i>
                 </a>
             </div>
@@ -451,7 +451,7 @@
                 const linkEl = document.getElementById('latest-insight-link');
 
                 if (dateEl) dateEl.innerHTML = `<i class="far fa-calendar-alt"></i> ${latestPost.date}`;
-                if (titleEl) titleEl.textContent = latestPost.title;
+                if (titleEl) titleEl.innerHTML = '<a href="' + latestPost.link + '" class="hover:text-blue-500 dark:hover:text-blue-400 transition-colors">' + latestPost.title + '</a>';
                 if (summaryEl) summaryEl.textContent = latestPost.summary;
                 if (linkEl) linkEl.href = latestPost.link;
             }

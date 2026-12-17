@@ -157,7 +157,7 @@
 
             function updateFeatured(post) {
                 if (!post) return;
-                document.getElementById('featuredTitle').textContent = post.title;
+                document.getElementById('featuredTitle').innerHTML = '<a href="' + post.link + '" class="hover:text-pink-500 dark:hover:text-pink-400 transition-colors">' + post.title + '</a>';
                 document.getElementById('featuredDate').textContent = post.date;
                 document.getElementById('featuredReadTime').textContent = post.read_time;
                 document.getElementById('featuredCategory').textContent = post.category;
