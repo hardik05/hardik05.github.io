@@ -31,6 +31,24 @@ function updateThemeIcons() {
     });
 }
 
+// Delegated theme-toggle handler: survives layout.js replacing the header
+// (the old per-button binding was lost whenever layout.js re-injected the
+// header after the 150ms binding timer — e.g. on a cold cache).
+document.addEventListener('click', function (e) {
+    if (e.target.closest('#theme-toggle')) {
+        toggleTheme();
+    }
+});
+
+// Keep the toggle icon in sync when layout.js re-injects the header markup
+document.addEventListener('DOMContentLoaded', function () {
+    const hdr = document.querySelector('header');
+    if (hdr) {
+        const obs = new MutationObserver(function () { updateThemeIcons(); });
+        obs.observe(hdr, { childList: true, subtree: true });
+    }
+});
+
 function initMobileMenu() {
     const header = document.querySelector('header');
     const mobileBtn = header.querySelector('button.md\\:hidden');
