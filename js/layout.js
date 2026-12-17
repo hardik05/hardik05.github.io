@@ -8,6 +8,7 @@ const HeaderHTML = `
         <a href="{{PREFIX}}index.html" class="hover:text-blue-400 transition" data-link="index.html">Home</a>
         <a href="{{PREFIX}}trainings.html" class="hover:text-blue-400 transition" data-link="trainings.html">Trainings</a>
         <a href="{{PREFIX}}blog.html" class="hover:text-blue-400 transition" data-link="blog.html">Blog</a>
+        <a href="{{PREFIX}}services.html" class="hover:text-blue-400 transition" data-link="services.html">Services</a>
         <a href="{{PREFIX}}advisories.html" class="hover:text-blue-400 transition" data-link="advisories.html">Advisories</a>
         <a href="{{PREFIX}}about.html" class="hover:text-blue-400 transition" data-link="about.html">About</a>
         <a href="{{PREFIX}}verify.html" class="hover:text-blue-400 transition" data-link="verify.html">Verify Certificate</a>

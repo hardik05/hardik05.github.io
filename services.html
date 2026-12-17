@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="/styles.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Security Services | Malware Analysis &amp; Fuzzing | Fuzzing.in</title>
+    <meta name="description" content="Mobile malware analysis and incident response, fuzzing-based vulnerability discovery, corporate training, and threat intelligence services by Hardik Shah.">
+    <link rel="alternate" type="application/rss+xml" title="fuzzing.in RSS" href="/feed.xml">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Security Services | Fuzzing.in">
+    <link rel="canonical" href="https://fuzzing.in/services.html">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Security Services | Fuzzing.in">
+    <meta name="twitter:description" content="Mobile malware analysis and IR, fuzzing-based vulnerability discovery, corporate training, and threat intelligence services by Hardik Shah.">
+    <meta name="twitter:image" content="https://fuzzing.in/images/mparivahan-cover.png">
+    <meta property="og:description" content="Mobile malware analysis and IR, fuzzing-based vulnerability discovery, corporate training, and threat intelligence services.">
+    <meta property="og:image" content="https://fuzzing.in/images/mparivahan-cover.png">
+    <meta property="og:url" content="https://fuzzing.in/services.html">
+    <link rel="icon" href="/images/logo.jpg" type="image/jpeg">
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-82JZEHCFPE"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-82JZEHCFPE');
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="js/nav.js" defer></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .svc-icon { width: 3rem; height: 3rem; display: flex; align-items: center; justify-content: center; border-radius: 0.75rem; font-size: 1.25rem; }
+    </style>
+</head>
+<body class="pt-4 md:pt-10 px-2 bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 transition-colors duration-300">
+
+    <!-- Header injected by js/nav.js -->
+    <header class="sticky top-0 z-50 bg-white/95 dark:bg-gray-900/95 backdrop-blur-sm border-b border-gray-200 dark:border-gray-800 transition-colors duration-300"></header>
+
+    <!-- Hero -->
+    <section class="p-8 md:p-16 max-w-6xl mx-auto text-center">
+        <span class="text-xs font-semibold text-pink-500 dark:text-pink-400 uppercase tracking-widest">Services</span>
+        <h1 class="text-3xl md:text-5xl font-black tracking-tight mt-4 mb-6 text-gray-900 dark:text-white">
+            Research-grade security, on your side.
+        </h1>
+        <p class="text-lg text-gray-600 dark:text-gray-400 max-w-3xl mx-auto mb-4">
+            The same analysis behind this site's public research — unpacking live banking-trojan campaigns,
+            cracking loader cryptography, and mapping attacker infrastructure — applied to your organization's incidents and products.
+        </p>
+        <p class="text-sm text-gray-500 dark:text-gray-500 max-w-2xl mx-auto">
+            Engagement starts with a scoping call. Every engagement is delivered personally by Hardik Shah —
+            with vetted partner analysts under his direction for large-scale incident response — and ends with findings
+            your team can act on, not a PDF that gathers dust. Engagements are capacity-capped and accepted sequentially;
+            you'll get a straight answer on start dates during scoping.
+        </p>
+    </section>
+
+    <!-- Services -->
+    <section class="p-8 md:p-12 max-w-6xl mx-auto space-y-10">
+
+        <!-- 1. Malware Analysis & IR -->
+        <div class="bg-gray-50 dark:bg-gray-800/40 rounded-2xl border border-gray-200 dark:border-gray-700 p-8 md:p-10">
+            <div class="flex flex-col md:flex-row gap-8">
+                <div class="svc-icon bg-red-100 dark:bg-red-900/30 text-red-500 shrink-0"><i class="fas fa-bug"></i></div>
+                <div>
+                    <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-3">Mobile Malware Analysis &amp; Incident Response</h2>
+                    <p class="text-gray-600 dark:text-gray-400 mb-4">
+                        For banks, fintechs, and enterprises dealing with targeted Android fraud campaigns — smishing-driven
+                        trojans, overlay attacks, on-device fraud, and the infrastructure behind them.
+                    </p>
+                    <div class="grid md:grid-cols-2 gap-x-8 gap-y-2 text-sm text-gray-600 dark:text-gray-400 mb-4">
+                        <div>• Complete unpacking and root-cause analysis of suspect samples</div>
+                        <div>• Attacker infrastructure mapped, with evidence prepared for CERT-In, registrar, and law-enforcement takedown</div>
+                        <div>• Campaign scoping — determine whether your organization is targeted, and by which cluster</div>
+                        <div>• Support for notifying affected customers, within your data-protection workflow</div>
+                        <div>• Detection rules (YARA and network) validated against real samples</div>
+                        <div>• Priority triage within 24 hours; initial analysis within 72 hours for scoped engagements</div>
+                    </div>
+                    <p class="text-sm text-gray-500 dark:text-gray-500 italic">
+                        Recent public example: the mParivahan campaign analysis — 416 samples, four loader families
+                        unpacked, and the campaign's panel infrastructure traced from samples to C2. (<a href="blog/mparivahan-ghostx-campaign-analysis.html" class="text-blue-500 hover:underline">read the analysis</a>)
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. Vulnerability Discovery -->
+        <div class="bg-gray-50 dark:bg-gray-800/40 rounded-2xl border border-gray-200 dark:border-gray-700 p-8 md:p-10">
+            <div class="flex flex-col md:flex-row gap-8">
+                <div class="svc-icon bg-blue-100 dark:bg-blue-900/30 text-blue-500 shrink-0"><i class="fas fa-crosshairs"></i></div>
+                <div>
+                    <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-3">Vulnerability Discovery (Fuzzing)</h2>
+                    <p class="text-gray-600 dark:text-gray-400 mb-4">
+                        For product and security teams shipping apps, drivers, parsers, and file-format handlers.
+                        Coverage-guided fuzzing campaigns against your binaries — under written authorization and a jointly
+                        agreed scope — before someone else finds the bug.
+                    </p>
+                    <div class="grid md:grid-cols-2 gap-x-8 gap-y-2 text-sm text-gray-600 dark:text-gray-400 mb-4">
+                        <div>• Custom harnesses for closed-source targets (Windows, macOS, Linux)</div>
+                        <div>• Root-cause analysis and crash triage — not just a crash log</div>
+                        <div>• Coordinated disclosure handling and CVE advisory drafting</div>
+                        <div>• Track record: 50+ published CVEs (<a href="advisories.html" class="text-blue-500 hover:underline">full list</a>), ranked #14 in MSRC's Q1 2020 researcher leaderboard</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. Corporate Training -->
+        <div class="bg-gray-50 dark:bg-gray-800/40 rounded-2xl border border-gray-200 dark:border-gray-700 p-8 md:p-10">
+            <div class="flex flex-col md:flex-row gap-8">
+                <div class="svc-icon bg-amber-100 dark:bg-amber-900/30 text-amber-500 shrink-0"><i class="fas fa-chalkboard-user"></i></div>
+                <div>
+                    <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-3">Corporate Training</h2>
+                    <p class="text-gray-600 dark:text-gray-400 mb-4">
+                        Hands-on fuzzing and reverse-engineering training for your security team — the same material
+                        delivered at POC (Seoul, 2024), c0c0n (Kochi, 2026), TyphoonCon (2023), DEFCON, and BSides —
+                        tuned to your team's stack.
+                    </p>
+                    <div class="grid md:grid-cols-2 gap-x-8 gap-y-2 text-sm text-gray-600 dark:text-gray-400 mb-4">
+                        <div>• Mastering Fuzzing: AFL/WinAFL/libAFL, 2–3 day workshops</div>
+                        <div>• Vulnerability root-cause analysis with time-travel debugging</div>
+                        <div>• Delivered at your office or remotely, max 15 participants</div>
+                        <div>• Certificate of completion with hands-on lab verification</div>
+                    </div>
+                    <p class="text-sm">
+                        <a href="trainings.html" class="text-blue-500 hover:underline">See the full training catalog and past deliveries →</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. Threat Intelligence -->
+        <div class="bg-gray-50 dark:bg-gray-800/40 rounded-2xl border border-gray-200 dark:border-gray-700 p-8 md:p-10">
+            <div class="flex flex-col md:flex-row gap-8">
+                <div class="svc-icon bg-emerald-100 dark:bg-emerald-900/30 text-emerald-500 shrink-0"><i class="fas fa-satellite-dish"></i></div>
+                <div>
+                    <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-3">Threat Intelligence</h2>
+                    <p class="text-gray-600 dark:text-gray-400 mb-4">
+                        For financial-sector SOCs that need continuous visibility into the campaigns actually
+                        targeting their customers — not feed noise.
+                    </p>
+                    <div class="grid md:grid-cols-2 gap-x-8 gap-y-2 text-sm text-gray-600 dark:text-gray-400 mb-4">
+                        <div>• Monthly campaign reporting on threats targeting your sector</div>
+                        <div>• Detection content kept current against live sample flows</div>
+                        <div>• Priority access during active incidents</div>
+                        <div>• Quarterly executive briefings</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="p-8 md:p-12 max-w-6xl mx-auto">
+        <div class="bg-gray-50 dark:bg-gray-800/40 rounded-2xl border border-gray-200 dark:border-gray-700 p-8 md:p-10">
+            <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-6">How engagements work</h2>
+            <div class="grid md:grid-cols-2 gap-x-8 gap-y-4 text-sm text-gray-600 dark:text-gray-400">
+                <div><i class="fas fa-file-signature text-blue-500 mr-2"></i><strong>Confidentiality first:</strong> NDA by default, before any sample or indicator changes hands.</div>
+                <div><i class="fas fa-database text-blue-500 mr-2"></i><strong>Your samples stay yours:</strong> analyzed in an isolated lab; never uploaded to third-party services or shared without your written consent.</div>
+                <div><i class="fas fa-eye text-blue-500 mr-2"></i><strong>Read-only infrastructure observation:</strong> strictly against publicly exposed endpoints — no operator credentials, no data modification.</div>
+                <div><i class="fas fa-ban text-blue-500 mr-2"></i><strong>No vendor resale:</strong> no product affiliations; findings go to you alone.</div>
+            </div>
+            <p class="text-sm text-gray-500 dark:text-gray-500 mt-6">You'll hear back within one business day of reaching out.</p>
+        </div>
+    </section>
+
+    <section class="p-8 md:p-16 bg-gray-50 dark:bg-gray-800/30 border-t border-gray-200 dark:border-gray-700">
+        <div class="max-w-3xl mx-auto text-center">
+            <h2 class="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white mb-4">Start with a scoping call</h2>
+            <p class="text-gray-600 dark:text-gray-400 mb-8">
+                Describe what you're seeing — a suspicious sample, a product deadline, a team to train — and you'll get
+                a straight answer on whether this is a fit, including what an engagement would look like and cost.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="contact.html" class="px-8 py-3 bg-blue-600 rounded-lg text-white font-bold shadow-lg hover:bg-blue-500 transition">
+                    <i class="fas fa-envelope mr-2"></i>Contact
+                </a>
+                <a href="blog/mparivahan-ghostx-campaign-analysis.html" class="px-8 py-3 rounded-lg font-bold border border-gray-300 dark:border-gray-600 hover:border-blue-500 transition">
+                    <i class="fas fa-file-lines mr-2"></i>Read a public example
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-gray-100 dark:bg-gray-900 p-8 text-center border-t border-gray-200 dark:border-gray-800 transition-colors duration-300"></footer>
+
+</body>
+</html>

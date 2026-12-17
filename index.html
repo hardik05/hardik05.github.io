@@ -37,7 +37,6 @@
     <link rel="icon" href="images/logo.jpg" type="image/jpeg">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <script>tailwind.config = { darkMode: 'class' };</script>
     <script src="js/nav.js" defer></script>
     <script src="js/testimonials.js" defer></script>
     <link rel="stylesheet" href="styles/style.css">
@@ -59,10 +58,16 @@
                 <h2 class="text-xl md:text-2xl font-light text-blue-400 mb-8">
                     Practical, hands-on training for finding 0-days on Linux, Windows, and OSS platforms.
                 </h2>
-                <a href="trainings.html" class="btn btn-primary inline-flex items-center space-x-2 px-8 py-3 bg-blue-600 rounded-lg text-white font-bold text-lg shadow-lg">
-                    <i class="fas fa-rocket"></i>
-                    <span>Explore All Workshops</span>
-                </a>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                    <a href="trainings.html" class="btn btn-primary inline-flex items-center space-x-2 px-8 py-3 bg-blue-600 rounded-lg text-white font-bold text-lg shadow-lg">
+                        <i class="fas fa-rocket"></i>
+                        <span>Explore All Workshops</span>
+                    </a>
+                    <a href="services.html" class="inline-flex items-center space-x-2 px-8 py-3 rounded-lg text-lg font-bold border-2 border-gray-300 dark:border-gray-600 hover:border-blue-500 dark:hover:border-blue-400 transition">
+                        <i class="fas fa-building-shield"></i>
+                        <span>Enterprise Services</span>
+                    </a>
+                </div>
 
                 <!-- Disassembly Visual -->
                 <div class="mt-10 mb-2 relative max-w-2xl mx-auto transform hover:scale-105 transition-transform duration-500 hidden md:block">
@@ -387,7 +392,39 @@
 
         <section class="p-8 md:p-16 bg-white dark:bg-gray-900 border-t border-gray-200 dark:border-gray-700 transition-colors duration-300">
             <div class="max-w-4xl mx-auto">
-                <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-8">QUICK ACCESS & CREDIBILITY</h3>
+                <section class="p-8 md:p-16 bg-gray-50 dark:bg-gray-800/30 border-t border-gray-200 dark:border-gray-700">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center mb-12">
+                    <span class="text-xs font-semibold text-pink-500 dark:text-pink-400 uppercase tracking-widest">Services</span>
+                    <h3 class="text-3xl font-bold text-center mt-3 mb-4 text-gray-900 dark:text-white">Research-grade security for your team</h3>
+                    <p class="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">The capabilities behind this site's public research — applied to your incidents, your products, and your team.</p>
+                </div>
+                <div class="grid md:grid-cols-4 gap-6">
+                    <a href="services.html" class="group block bg-white dark:bg-gray-800 p-6 rounded-xl border border-gray-200 dark:border-gray-700 hover:border-pink-500 dark:hover:border-pink-500 transition">
+                        <div class="text-3xl text-red-500 mb-4"><i class="fas fa-bug"></i></div>
+                        <h4 class="font-bold text-gray-900 dark:text-white mb-2 group-hover:text-pink-500 transition">Malware Analysis &amp; IR</h4>
+                        <p class="text-sm text-gray-600 dark:text-gray-400">Targeted Android fraud campaigns unpacked, mapped, and reported — CERT-In ready.</p>
+                    </a>
+                    <a href="services.html" class="group block bg-white dark:bg-gray-800 p-6 rounded-xl border border-gray-200 dark:border-gray-700 hover:border-pink-500 dark:hover:border-pink-500 transition">
+                        <div class="text-3xl text-blue-500 mb-4"><i class="fas fa-crosshairs"></i></div>
+                        <h4 class="font-bold text-gray-900 dark:text-white mb-2 group-hover:text-pink-500 transition">Vulnerability Discovery</h4>
+                        <p class="text-sm text-gray-600 dark:text-gray-400">Coverage-guided fuzzing for your apps, drivers, and parsers — 50+ CVEs and counting.</p>
+                    </a>
+                    <a href="services.html" class="group block bg-white dark:bg-gray-800 p-6 rounded-xl border border-gray-200 dark:border-gray-700 hover:border-pink-500 dark:hover:border-pink-500 transition">
+                        <div class="text-3xl text-amber-500 mb-4"><i class="fas fa-chalkboard-user"></i></div>
+                        <h4 class="font-bold text-gray-900 dark:text-white mb-2 group-hover:text-pink-500 transition">Corporate Training</h4>
+                        <p class="text-sm text-gray-600 dark:text-gray-400">Hands-on fuzzing and RE workshops for your security team — delivered at POC, c0c0n and TyphoonCon.</p>
+                    </a>
+                    <a href="services.html" class="group block bg-white dark:bg-gray-800 p-6 rounded-xl border border-gray-200 dark:border-gray-700 hover:border-pink-500 dark:hover:border-pink-500 transition">
+                        <div class="text-3xl text-emerald-500 mb-4"><i class="fas fa-satellite-dish"></i></div>
+                        <h4 class="font-bold text-gray-900 dark:text-white mb-2 group-hover:text-pink-500 transition">Threat Intelligence</h4>
+                        <p class="text-sm text-gray-600 dark:text-gray-400">Continuous visibility into the campaigns actually targeting your sector.</p>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-8">QUICK ACCESS & CREDIBILITY</h3>
                 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div class="bg-white dark:bg-gray-800 p-6 rounded-xl border-l-4 border-red-500 shadow-md border border-gray-200 dark:border-gray-700 transition-all duration-300 hover:shadow-2xl hover:-translate-y-1 dark:hover:shadow-red-500/20">
