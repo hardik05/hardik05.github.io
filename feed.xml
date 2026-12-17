@@ -1,0 +1,758 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>fuzzing.in — Hardik Shah</title>
+    <link>https://fuzzing.in</link>
+    <description>Vulnerability research, fuzzing, and reverse engineering — long-form analysis from Hardik Shah.</description>
+    <language>en-us</language>
+    <lastBuildDate>Thu, 17 Dec 2026 05:28:54 +0000</lastBuildDate>
+    <atom:link href="https://fuzzing.in/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>The mParivahan Fraud Machine: A Campaign Analysis</title>
+      <link>https://fuzzing.in/blog/mparivahan-ghostx-campaign-analysis.html</link>
+      <guid isPermaLink="true">https://fuzzing.in/blog/mparivahan-ghostx-campaign-analysis.html</guid>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Threat Intelligence &amp; Reverse Engineering</category>
+      <description>Analysis of the mParivahan fraud campaign: 416 catalogued malicious samples, four loader families broken, a leaked builder pipeline, and a Firebase C2 economy.</description>
+    </item>
+    <item>
+      <title>X86/X64 on Windows ARM build</title>
+      <link>https://fuzzing.in/blog/x86x64-on-windows-arm-build.html</link>
+      <guid isPermaLink="true">https://fuzzing.in/blog/x86x64-on-windows-arm-build.html</guid>
+      <pubDate>Wed, 13 Mar 2024 00:00:00 +0000</pubDate>
+      <category>Uncategorized</category>
+      <description>
+** These are some notes i have taken/prepared few years back while doing some research on x86/64 bit support on windows arm build. I could not finish it and then...</description>
+    </item>
+    <item>
+      <title>My training on fuzzing at TyphoonCon23</title>
+      <link>https://fuzzing.in/blog/my-training-on-fuzzing-at-typhooncon23.html</link>
+      <guid isPermaLink="true">https://fuzzing.in/blog/my-training-on-fuzzing-at-typhooncon23.html</guid>
+      <pubDate>Sun, 02 Jul 2023 00:00:00 +0000</pubDate>
+      <category>Conference</category>
+      <description>
+
+
+
+
+About the conference
+
+
+
+I had given a 3 days training at TyphoonCon23 which is an offensive security conference organised each year. This time it was organ...</description>
+    </item>
+    <item>
+      <title>My First Experience at Defcon30</title>
+      <link>https://fuzzing.in/blog/my-first-experience-at-defcon30.html</link>
+      <guid isPermaLink="true">https://fuzzing.in/blog/my-first-experience-at-defcon30.html</guid>
+      <pubDate>Fri, 26 Aug 2022 00:00:00 +0000</pubDate>
+      <category>Uncategorized</category>
+      <description>
+Since i know about defcon when i was fresh out of college, i had a dream of speaking there one day. 
+
+
+
+I never thought it will take me 17 years in my career t...</description>
+    </item>
+    <item>
+      <title>Analyzing and finding root cause of a vulnerability with time travel debugging with windbg preview</title>
+      <link>https://fuzzing.in/blog/analyzing-and-finding-root-cause-of-a-vulnerability-with-time-travel-debugging-with-windbg-preview.html</link>
+      <guid isPermaLink="true">https://fuzzing.in/blog/analyzing-and-finding-root-cause-of-a-vulnerability-with-time-travel-debugging-with-windbg-preview.html</guid>
+      <pubDate>Tue, 23 Nov 2021 00:00:00 +0000</pubDate>
+      <category>windbg, ttd</category>
+      <description>
+
+https://youtu.be/ZGH9vk-gPxM
+
+</description>
+    </item>
+    <item>
+      <title>[Fuzzing with libAFL] understanding and running libAFL forkserver fuzzer</title>
+      <link>https://fuzzing.in/blog/fuzzing-with-libafl-understanding-and-running-libafl-forkserver-fuzzer.html</link>
+      <guid isPermaLink="true">https://fuzzing.in/blog/fuzzing-with-libafl-understanding-and-running-libafl-forkserver-fuzzer.html</guid>
+      <pubDate>Sun, 21 Nov 2021 00:00:00 +0000</pubDate>
+      <category>Security</category>
+      <description>
+
+https://youtu.be/Ed1anYoGTyA
+
+</description>
+    </item>
+    <item>
+      <title>My fuzzing workshop contents and video from Texas Cyber Summit 2021</title>
+      <link>https://fuzzing.in/blog/my-fuzzing-workshop-contents-and-video-from-texas-cyber-summit-2021.html</link>
+      <guid isPermaLink="true">https://fuzzing.in/blog/my-fuzzing-workshop-contents-and-video-from-texas-cyber-summit-2021.html</guid>
+      <pubDate>Fri, 12 Nov 2021 00:00:00 +0000</pubDate>
+      <category>Uncategorized</category>
+      <description>
+I was invited to speak at Texas Cyber Summit 2021 and I conducted a workshop on &quot;Fuzzing open source softwares with AFL&quot;. 
+
+
+
+
+https://texascyber.com/workshop_...</description>
+    </item>
+    <item>
+      <title>My fuzzing workshop video from grayhat con 2020</title>
+      <link>https://fuzzing.in/blog/my-fuzzing-workshop-video-from-grayhat-con-2020.html</link>
+      <guid isPermaLink="true">https://fuzzing.in/blog/my-fuzzing-workshop-video-from-grayhat-con-2020.html</guid>
+      <pubDate>Tue, 25 May 2021 00:00:00 +0000</pubDate>
+      <category>Uncategorized</category>
+      <description>
+here is my fuzzing workshop video from GrayHat con 2020. its 3 hours+ contents. I covered fuzzing on Linux with AFL as well as fuzzing on windows with winafl. ...</description>
+    </item>
+    <item>
+      <title>[Fuzzing with AFL] Fuzzing TCPdump using AFL</title>
+      <link>https://fuzzing.in/blog/fuzzing-with-afl-fuzzing-tcpdump-using-afl.html</link>
+      <guid isPermaLink="true">https://fuzzing.in/blog/fuzzing-with-afl-fuzzing-tcpdump-using-afl.html</guid>
+      <pubDate>Sat, 19 Sep 2020 00:00:00 +0000</pubDate>
+      <category>Security</category>
+      <description>
+https://youtu.be/iXCthIsxrz8
+</description>
+    </item>
+    <item>
+      <title>[Fuzzing with WinAFL] Fuzzing a simple C program using WinAFL on windows</title>
+      <link>https://fuzzing.in/blog/fuzzing-with-winafl-fuzzing-a-simple-c-program-using-winafl-on-windows.html</link>
+      <guid isPermaLink="true">https://fuzzing.in/blog/fuzzing-with-winafl-fuzzing-a-simple-c-program-using-winafl-on-windows.html</guid>
+      <pubDate>Sun, 06 Sep 2020 00:00:00 +0000</pubDate>
+      <category>Security</category>
+      <description>
+
+https://www.youtube.com/embed/Va_Wtxf3DMc
+
+</description>
+    </item>
+    <item>
+      <title>[Fuzzing with hongfuzz] Fuzzing a simple C program</title>
+      <link>https://fuzzing.in/blog/fuzzing-with-hongfuzz-fuzzing-a-simple-c-program.html</link>
+      <guid isPermaLink="true">https://fuzzing.in/blog/fuzzing-with-hongfuzz-fuzzing-a-simple-c-program.html</guid>
+      <pubDate>Sat, 05 Sep 2020 00:00:00 +0000</pubDate>
+      <category>fuzzing</category>
+      <description>
+
+https://www.youtube.com/watch?v=6OBXJtEe-d8
+
+</description>
+    </item>
+    <item>
+      <title>[Fuzzing with AFL] Triaging crashes with crashwalk and root cause analysis with GDB</title>
+      <link>https://fuzzing.in/blog/fuzzing-with-afl-triaging-crashes-with-crashwalk-and-root-cause-analysis-with-gdb.html</link>
+      <guid isPermaLink="true">https://fuzzing.in/blog/fuzzing-with-afl-triaging-crashes-with-crashwalk-and-root-cause-analysis-with-gdb.html</guid>
+      <pubDate>Sun, 30 Aug 2020 00:00:00 +0000</pubDate>
+      <category>AFL</category>
+      <description>
+
+https://www.youtube.com/embed/5R2gPkCXZkM
+
+</description>
+    </item>
+    <item>
+      <title>Common Types of vulnerabilities and AFL - Demo using a sample C Program</title>
+      <link>https://fuzzing.in/blog/common-types-of-vulnerabilities-and-afl-demo-using-a-sample-c-program.html</link>
+      <guid isPermaLink="true">https://fuzzing.in/blog/common-types-of-vulnerabilities-and-afl-demo-using-a-sample-c-program.html</guid>
+      <pubDate>Thu, 27 Aug 2020 00:00:00 +0000</pubDate>
+      <category>Uncategorized</category>
+      <description>
+
+https://www.youtube.com/watch?v=m1RkShHzx_8
+
+</description>
+    </item>
+    <item>
+      <title>Fuzzing a simple C program using AFL</title>
+      <link>https://fuzzing.in/blog/fuzzing-a-simple-c-program-using-afl.html</link>
+      <guid isPermaLink="true">https://fuzzing.in/blog/fuzzing-a-simple-c-program-using-afl.html</guid>
+      <pubDate>Thu, 27 Aug 2020 00:00:00 +0000</pubDate>
+      <category>Uncategorized</category>
+      <description>
+
+https://youtu.be/NiGC1jxFx78
+
+</description>
+    </item>
+    <item>
+      <title>Fuzzing FFMpeg with AFL on ubuntu</title>
+      <link>https://fuzzing.in/blog/fuzzing-ffmpeg-with-afl-on-ubuntu.html</link>
+      <guid isPermaLink="true">https://fuzzing.in/blog/fuzzing-ffmpeg-with-afl-on-ubuntu.html</guid>
+      <pubDate>Sat, 22 Aug 2020 00:00:00 +0000</pubDate>
+      <category>Fuzzing</category>
+      <description>
+https://ffmpeg.org/ is a software to record,convert and stream audio and video. this has been used by many people. in this post i will discuss how to fuzz it w...</description>
+    </item>
+    <item>
+      <title>[Notes] useful git commands</title>
+      <link>https://fuzzing.in/blog/notes-useful-git-commands.html</link>
+      <guid isPermaLink="true">https://fuzzing.in/blog/notes-useful-git-commands.html</guid>
+      <pubDate>Tue, 11 Aug 2020 00:00:00 +0000</pubDate>
+      <category>Uncategorized</category>
+      <description>
+git reset to mastergit fetch origingit reset --hard origin/master
+
+
+
+git check origin url
+
+
+
+git config --get remote.origin.url
+
+
+
+git create patch
+
+
+
+git diff...</description>
+    </item>
+    <item>
+      <title>[Notes] Fuzzing on linux</title>
+      <link>https://fuzzing.in/blog/notes-fuzzing-on-linux.html</link>
+      <guid isPermaLink="true">https://fuzzing.in/blog/notes-fuzzing-on-linux.html</guid>
+      <pubDate>Tue, 11 Aug 2020 00:00:00 +0000</pubDate>
+      <category>Uncategorized</category>
+      <description>
+some notes i have taken during my fuzzing work in last 2 years.  may be useful for someone.
+
+
+
+ram disk createmkdir /tmp/afl-ramdisk &amp;amp;&amp;amp; chmod 777 /tmp/...</description>
+    </item>
+    <item>
+      <title>WinAFL useful commands</title>
+      <link>https://fuzzing.in/blog/winafl-useful-commands.html</link>
+      <guid isPermaLink="true">https://fuzzing.in/blog/winafl-useful-commands.html</guid>
+      <pubDate>Tue, 11 Aug 2020 00:00:00 +0000</pubDate>
+      <category>Uncategorized</category>
+      <description>
+notes to self and may be useful to someone.
+
+
+
+Minimising a crashing test case :
+
+
+
+afl-tmin.exe -D C:\DRIO\bin32 -i C:\winafl\crashes\crashfile -o C:\crashes\...</description>
+    </item>
+    <item>
+      <title>Fuzzing afdko with AFL in 32bit Mode</title>
+      <link>https://fuzzing.in/blog/fuzzing-afdko-with-afl-in-32bit-mode.html</link>
+      <guid isPermaLink="true">https://fuzzing.in/blog/fuzzing-afdko-with-afl-in-32bit-mode.html</guid>
+      <pubDate>Sat, 08 Aug 2020 00:00:00 +0000</pubDate>
+      <category>Uncategorized</category>
+      <description>
+
+
+
+
+Introduction:
+
+
+
+Afdko is a set of tools for building opentype fonts from Postscript and true type fonts. this was previously fuzzed by j00ru of google P0....</description>
+    </item>
+    <item>
+      <title>using pip with proxy</title>
+      <link>https://fuzzing.in/blog/using-pip-with-proxy.html</link>
+      <guid isPermaLink="true">https://fuzzing.in/blog/using-pip-with-proxy.html</guid>
+      <pubDate>Mon, 03 Aug 2020 00:00:00 +0000</pubDate>
+      <category>Uncategorized</category>
+      <description>
+if you are behind a proxy and want to use pip, use following
+
+
+
+--proxy &amp;lt;proxy ip/url&amp;gt;:port --trusted-host pypi.python.org --trusted-host files.pythonhos...</description>
+    </item>
+    <item>
+      <title>aws commands</title>
+      <link>https://fuzzing.in/blog/aws-commands.html</link>
+      <guid isPermaLink="true">https://fuzzing.in/blog/aws-commands.html</guid>
+      <pubDate>Mon, 03 Aug 2020 00:00:00 +0000</pubDate>
+      <category>Uncategorized</category>
+      <description>
+To list all folders:aws s3 ls s3://bkt --recursive | tr -s &#x27; &#x27; | cut -d &#x27; &#x27; -f4- | grep &quot;\/$&quot; | sed &#x27;s/\/$//&#x27;
+
+
+
+To list all files:aws s3 ls s3://bkt --recursi...</description>
+    </item>
+    <item>
+      <title>enable &amp;amp; disable hyper-v from command line</title>
+      <link>https://fuzzing.in/blog/enable-amp-disable-hyper-v-from-command-line.html</link>
+      <guid isPermaLink="true">https://fuzzing.in/blog/enable-amp-disable-hyper-v-from-command-line.html</guid>
+      <pubDate>Thu, 30 Jul 2020 00:00:00 +0000</pubDate>
+      <category>Uncategorized</category>
+      <description>
+To disable Hyper-V from starting the following command can be used:bcdedit /set hypervisorlaunchtype offTo enable the Hyper-V role again use the following comm...</description>
+    </item>
+    <item>
+      <title>Hiring People</title>
+      <link>https://fuzzing.in/blog/hiring-people.html</link>
+      <guid isPermaLink="true">https://fuzzing.in/blog/hiring-people.html</guid>
+      <pubDate>Sun, 25 Aug 2019 00:00:00 +0000</pubDate>
+      <category>Uncategorized</category>
+      <description>
+I am fortunate enough to interview hundreds of people in my career and also was interviewed by many companies in the past. i wanted to write a post on it to sh...</description>
+    </item>
+    <item>
+      <title>Fixing winappdbg to display symbols</title>
+      <link>https://fuzzing.in/blog/fixing-winappdbg-to-display-symbols.html</link>
+      <guid isPermaLink="true">https://fuzzing.in/blog/fixing-winappdbg-to-display-symbols.html</guid>
+      <pubDate>Sat, 27 Jul 2019 00:00:00 +0000</pubDate>
+      <category>coding</category>
+      <description>
+I was coding a crash triage script which organises different crash samples i got from running fuzzer. i noticed that i was not able to see symbols in my output...</description>
+    </item>
+    <item>
+      <title>windows kernel debugging</title>
+      <link>https://fuzzing.in/blog/windows-kernel-debugging.html</link>
+      <guid isPermaLink="true">https://fuzzing.in/blog/windows-kernel-debugging.html</guid>
+      <pubDate>Sat, 06 Jul 2019 00:00:00 +0000</pubDate>
+      <category>Uncategorized</category>
+      <description>you can use virtualKD if you want to enable windows kernel debugging. otherwise you need to do lot of manual configuration. this tool does that for you.
+http://...</description>
+    </item>
+    <item>
+      <title>[winafl]Client library targets an incompatible API version and should be re-compiled</title>
+      <link>https://fuzzing.in/blog/winaflclient-library-targets-an-incompatible-api-version-and-should-be-re-compiled.html</link>
+      <guid isPermaLink="true">https://fuzzing.in/blog/winaflclient-library-targets-an-incompatible-api-version-and-should-be-re-compiled.html</guid>
+      <pubDate>Fri, 03 May 2019 00:00:00 +0000</pubDate>
+      <category>Uncategorized</category>
+      <description>
+If you get this error means your drrun.exe and winafl.dll is not compatible and you need to compile winafl again.
+
+
+
+follow this process:
+
+
+
+git clone winafl t...</description>
+    </item>
+    <item>
+      <title>CVE-2019-0626 analysis</title>
+      <link>https://fuzzing.in/blog/cve-2019-0626-analysis.html</link>
+      <guid isPermaLink="true">https://fuzzing.in/blog/cve-2019-0626-analysis.html</guid>
+      <pubDate>Wed, 27 Mar 2019 00:00:00 +0000</pubDate>
+      <category>0 day analysis</category>
+      <description>I have spent quite some time in debugging the CVE-2019-0626. i have debugged it first with unpatched version and then applied the patch and then tried to see wh...</description>
+    </item>
+    <item>
+      <title>cve-2019-0626 debugging.</title>
+      <link>https://fuzzing.in/blog/cve-2019-0626-debugging.html</link>
+      <guid isPermaLink="true">https://fuzzing.in/blog/cve-2019-0626-debugging.html</guid>
+      <pubDate>Mon, 18 Mar 2019 00:00:00 +0000</pubDate>
+      <category>0 day analysis</category>
+      <description>I spent some time debugging cve-2019-0626 and was able to craft a poc. wouldn&#x27;t be able to share it though.
+
+following link has detailed analysis in case anyone...</description>
+    </item>
+    <item>
+      <title>Downloading samples for fuzzing.</title>
+      <link>https://fuzzing.in/blog/downloading-samples-for-fuzzing.html</link>
+      <guid isPermaLink="true">https://fuzzing.in/blog/downloading-samples-for-fuzzing.html</guid>
+      <pubDate>Thu, 14 Feb 2019 00:00:00 +0000</pubDate>
+      <category>Uncategorized</category>
+      <description>Recently i needed to download some samples for fuzzing and i came across this interesting script -&amp;gt; https://github.com/joxeankoret/nightmare/blob/master/runt...</description>
+    </item>
+    <item>
+      <title>#Petya #notpetya quick analysis</title>
+      <link>https://fuzzing.in/blog/petya-notpetya-quick-analysis.html</link>
+      <guid isPermaLink="true">https://fuzzing.in/blog/petya-notpetya-quick-analysis.html</guid>
+      <pubDate>Sat, 01 Jul 2017 00:00:00 +0000</pubDate>
+      <category>Uncategorized</category>
+      <description>create a process from temp directory which takes a pipe parameter:
+
+
+
+check drive and encrypts sectors:
+
+
+
+creats a scheduled task to shutdown/reboot the system...</description>
+    </item>
+    <item>
+      <title>Debugging DLL with olly</title>
+      <link>https://fuzzing.in/blog/debugging-dll-with-olly.html</link>
+      <guid isPermaLink="true">https://fuzzing.in/blog/debugging-dll-with-olly.html</guid>
+      <pubDate>Wed, 28 Jun 2017 00:00:00 +0000</pubDate>
+      <category>Uncategorized</category>
+      <description>[beginners only]
+
+If you want to debug any dll then dont use loaddll which comes with olly, instead go to ollymenu-&amp;gt;open-&amp;gt; rundll32.exe and give parameter...</description>
+    </item>
+    <item>
+      <title>[vmware installation issue]unable to generate ssl keys</title>
+      <link>https://fuzzing.in/blog/vmware-installation-issueunable-to-generate-ssl-keys.html</link>
+      <guid isPermaLink="true">https://fuzzing.in/blog/vmware-installation-issueunable-to-generate-ssl-keys.html</guid>
+      <pubDate>Thu, 23 Feb 2017 00:00:00 +0000</pubDate>
+      <category>Uncategorized</category>
+      <description>When trying to install vmware, if you get an error like empty messagebox then check in your vmware isntall log file in %temp% directory. if you see a error mess...</description>
+    </item>
+    <item>
+      <title>running vlc in debug mode</title>
+      <link>https://fuzzing.in/blog/running-vlc-in-debug-mode.html</link>
+      <guid isPermaLink="true">https://fuzzing.in/blog/running-vlc-in-debug-mode.html</guid>
+      <pubDate>Tue, 31 Jan 2017 00:00:00 +0000</pubDate>
+      <category>Uncategorized</category>
+      <description>vlc --extraintf=http:logger --verbose=2 --file-logging --logfile=vlc-log.txt</description>
+    </item>
+    <item>
+      <title>Control Flow Guard - win10_64bit</title>
+      <link>https://fuzzing.in/blog/control-flow-guard-win1064bit.html</link>
+      <guid isPermaLink="true">https://fuzzing.in/blog/control-flow-guard-win1064bit.html</guid>
+      <pubDate>Mon, 16 Jan 2017 00:00:00 +0000</pubDate>
+      <category>Uncategorized</category>
+      <description>I downloaded sample programs from https://blog.trailofbits.com/2016/12/27/lets-talk-about-cfi-microsoft-edition/ and decided to see using windbg. following are ...</description>
+    </item>
+    <item>
+      <title>compiling and testing openssl</title>
+      <link>https://fuzzing.in/blog/compiling-and-testing-openssl.html</link>
+      <guid isPermaLink="true">https://fuzzing.in/blog/compiling-and-testing-openssl.html</guid>
+      <pubDate>Sun, 25 Dec 2016 00:00:00 +0000</pubDate>
+      <category>Uncategorized</category>
+      <description>use -g switch to compile a debug build. also use --openssldir=/usr/local to install it in to a local dir. you need to create a symbolic link to libssl.so and li...</description>
+    </item>
+    <item>
+      <title>Get RVA for offset in exe</title>
+      <link>https://fuzzing.in/blog/get-rva-for-offset-in-exe.html</link>
+      <guid isPermaLink="true">https://fuzzing.in/blog/get-rva-for-offset-in-exe.html</guid>
+      <pubDate>Fri, 21 Oct 2016 00:00:00 +0000</pubDate>
+      <category>Uncategorized</category>
+      <description>if you want to know where a particular sequence of byte will be loaded at run time in memory and you only have there offset from 0 position in exe file then use...</description>
+    </item>
+    <item>
+      <title>dumping flash var[bytearray] to file</title>
+      <link>https://fuzzing.in/blog/dumping-flash-varbytearray-to-file.html</link>
+      <guid isPermaLink="true">https://fuzzing.in/blog/dumping-flash-varbytearray-to-file.html</guid>
+      <pubDate>Tue, 27 Sep 2016 00:00:00 +0000</pubDate>
+      <category>Uncategorized</category>
+      <description>use following code:
+
+import flash.net.FileReference;
+
+var fileRef:FileReference = new FileReference();
+fileRef.save(&amp;lt;var to dump here&amp;gt;,&quot;NewFileName.txt&quot;);...</description>
+    </item>
+    <item>
+      <title>compile action script using flex sdk</title>
+      <link>https://fuzzing.in/blog/compile-action-script-using-flex-sdk.html</link>
+      <guid isPermaLink="true">https://fuzzing.in/blog/compile-action-script-using-flex-sdk.html</guid>
+      <pubDate>Wed, 07 Sep 2016 00:00:00 +0000</pubDate>
+      <category>Uncategorized</category>
+      <description>use following command:
+
+mxmlc -omit-trace-statements=false -static-link-runtime-shared-libraries=true -compiler.source-path=. C:\scripts\file.as</description>
+    </item>
+    <item>
+      <title>analyzing malicious flash using flash develop</title>
+      <link>https://fuzzing.in/blog/analyzing-malicious-flash-using-flash-develop.html</link>
+      <guid isPermaLink="true">https://fuzzing.in/blog/analyzing-malicious-flash-using-flash-develop.html</guid>
+      <pubDate>Fri, 02 Sep 2016 00:00:00 +0000</pubDate>
+      <category>Uncategorized</category>
+      <description>Following are the quick steps:
+
+	use jpex decompiler to extract all the data.
+	copy all the scripts and binary data to same folder.
+	create a new project and im...</description>
+    </item>
+    <item>
+      <title>Car Maintenance Checklist</title>
+      <link>https://fuzzing.in/blog/car-maintanance-checklist.html</link>
+      <guid isPermaLink="true">https://fuzzing.in/blog/car-maintanance-checklist.html</guid>
+      <pubDate>Mon, 27 Jun 2016 00:00:00 +0000</pubDate>
+      <category>Uncategorized</category>
+      <description>attached document have some good points to check while servicing your car: Car checklist</description>
+    </item>
+    <item>
+      <title>Accessing local network while connected to vpn</title>
+      <link>https://fuzzing.in/blog/accessing-local-network-while-connected-to-vpn.html</link>
+      <guid isPermaLink="true">https://fuzzing.in/blog/accessing-local-network-while-connected-to-vpn.html</guid>
+      <pubDate>Thu, 14 Apr 2016 00:00:00 +0000</pubDate>
+      <category>Uncategorized</category>
+      <description>If you only have one network adapter and if you are connected to VPN then you can not access local network. this situation is problematic for if your internet c...</description>
+    </item>
+    <item>
+      <title>locky malware</title>
+      <link>https://fuzzing.in/blog/locky-malware.html</link>
+      <guid isPermaLink="true">https://fuzzing.in/blog/locky-malware.html</guid>
+      <pubDate>Tue, 29 Mar 2016 00:00:00 +0000</pubDate>
+      <category>Uncategorized</category>
+      <description>locky malware</description>
+    </item>
+    <item>
+      <title>RC4 keyinside flash</title>
+      <link>https://fuzzing.in/blog/rc4-keyinside-flash.html</link>
+      <guid isPermaLink="true">https://fuzzing.in/blog/rc4-keyinside-flash.html</guid>
+      <pubDate>Mon, 28 Mar 2016 00:00:00 +0000</pubDate>
+      <category>exploit kits</category>
+      <description>why you need to store RC4 key inside flash file :-p
+
+
+
+makes our job easy!</description>
+    </item>
+    <item>
+      <title>SWF Deflate Tool</title>
+      <link>https://fuzzing.in/blog/swf-deflate-tool.html</link>
+      <guid isPermaLink="true">https://fuzzing.in/blog/swf-deflate-tool.html</guid>
+      <pubDate>Mon, 21 Mar 2016 00:00:00 +0000</pubDate>
+      <category>Uncategorized</category>
+      <description>If you are doing exploit analysis you must have observed that many swf objects are compressed using deflate algoritham.
+
+if you want to decompresss you can simp...</description>
+    </item>
+    <item>
+      <title>Analysing shellcode</title>
+      <link>https://fuzzing.in/blog/analysing-shellcode.html</link>
+      <guid isPermaLink="true">https://fuzzing.in/blog/analysing-shellcode.html</guid>
+      <pubDate>Mon, 14 Mar 2016 00:00:00 +0000</pubDate>
+      <category>0 day analysis</category>
+      <description>Very often i need to analyse malware samples, 0 day exploits for which i dont have any prior info. so i generally put breakpoint on following APIs for dynamic a...</description>
+    </item>
+    <item>
+      <title>Extracting flash from memory.</title>
+      <link>https://fuzzing.in/blog/extracting-flash-from-memory.html</link>
+      <guid isPermaLink="true">https://fuzzing.in/blog/extracting-flash-from-memory.html</guid>
+      <pubDate>Sun, 13 Mar 2016 00:00:00 +0000</pubDate>
+      <category>0 day analysis</category>
+      <description>I got one flash sample which belonged to a exploit kit. i found that this flash contained multiple exploit and was packed using swfpack. so was thinking of a wa...</description>
+    </item>
+    <item>
+      <title>How to open car bonnet if hood release cable is broken?</title>
+      <link>https://fuzzing.in/blog/how-to-open-car-bonnet-if-hood-release-cable-is-broken.html</link>
+      <guid isPermaLink="true">https://fuzzing.in/blog/how-to-open-car-bonnet-if-hood-release-cable-is-broken.html</guid>
+      <pubDate>Sat, 02 Jan 2016 00:00:00 +0000</pubDate>
+      <category>Uncategorized</category>
+      <description>It happened to me today, was trying to check oil levels so decided to open the bonnet but then i noticed that the cable is broken. so went to a local mechanic a...</description>
+    </item>
+    <item>
+      <title>tension headache</title>
+      <link>https://fuzzing.in/blog/tension-headache.html</link>
+      <guid isPermaLink="true">https://fuzzing.in/blog/tension-headache.html</guid>
+      <pubDate>Sat, 19 Dec 2015 00:00:00 +0000</pubDate>
+      <category>Uncategorized</category>
+      <description>if you come back from a long drive and get headache, its mostly tension headache. read more ehre:
+
+https://holisticworld.co.uk/your_say.php?article_id=30
+
+&amp;nbsp...</description>
+    </item>
+    <item>
+      <title>freeware xml editor</title>
+      <link>https://fuzzing.in/blog/freeware-xml-editor.html</link>
+      <guid isPermaLink="true">https://fuzzing.in/blog/freeware-xml-editor.html</guid>
+      <pubDate>Thu, 03 Dec 2015 00:00:00 +0000</pubDate>
+      <category>Uncategorized</category>
+      <description>http://sourceforge.net/projects/xml-copy-editor</description>
+    </item>
+    <item>
+      <title>Vinod Khosla: Failure does not matter. Success matters.</title>
+      <link>https://fuzzing.in/blog/vinod-khosla-failure-does-not-matter-success-matters.html</link>
+      <guid isPermaLink="true">https://fuzzing.in/blog/vinod-khosla-failure-does-not-matter-success-matters.html</guid>
+      <pubDate>Sun, 29 Nov 2015 00:00:00 +0000</pubDate>
+      <category>Uncategorized</category>
+      <description>http://www.youtube.com/watch?v=HZcXup7p5-8</description>
+    </item>
+    <item>
+      <title>Social Media Management</title>
+      <link>https://fuzzing.in/blog/social-media-managment.html</link>
+      <guid isPermaLink="true">https://fuzzing.in/blog/social-media-managment.html</guid>
+      <pubDate>Sat, 21 Nov 2015 00:00:00 +0000</pubDate>
+      <category>Uncategorized</category>
+      <description>there are lot of social media sites and if you have an RSS feed its difficult to update each one of them manually. you can use following tools:
+
+	twitter feed
+	...</description>
+    </item>
+    <item>
+      <title>file format analysis tools</title>
+      <link>https://fuzzing.in/blog/file-format-analysis-tools.html</link>
+      <guid isPermaLink="true">https://fuzzing.in/blog/file-format-analysis-tools.html</guid>
+      <pubDate>Mon, 27 Jul 2015 00:00:00 +0000</pubDate>
+      <category>Uncategorized</category>
+      <description>offvis from microsoft: http://www.microsoft.com/en-in/download/details.aspx?id=2096</description>
+    </item>
+    <item>
+      <title>Protocol Readings</title>
+      <link>https://fuzzing.in/blog/protocol-readings.html</link>
+      <guid isPermaLink="true">https://fuzzing.in/blog/protocol-readings.html</guid>
+      <pubDate>Mon, 20 Jul 2015 00:00:00 +0000</pubDate>
+      <category>Uncategorized</category>
+      <description>https://tools.ietf.org/html/rfc793
+
+https://www.ietf.org/rfc/rfc768.txt
+
+https://www.linode.com/docs/networking/dns/introduction-to-dns-records</description>
+    </item>
+    <item>
+      <title>Generating and editing pcaps</title>
+      <link>https://fuzzing.in/blog/generating-and-editing-pcaps.html</link>
+      <guid isPermaLink="true">https://fuzzing.in/blog/generating-and-editing-pcaps.html</guid>
+      <pubDate>Fri, 17 Jul 2015 00:00:00 +0000</pubDate>
+      <category>Uncategorized</category>
+      <description>If you want to modify pcaps, use following tools:
+
+editcap
+
+pcapr
+
+colasoft packet builder
+
+&amp;nbsp;
+
+if you want to generate http traffic, use following tools:
+
+...</description>
+    </item>
+    <item>
+      <title>drupal 5.0 form</title>
+      <link>https://fuzzing.in/blog/drupal-50-form.html</link>
+      <guid isPermaLink="true">https://fuzzing.in/blog/drupal-50-form.html</guid>
+      <pubDate>Sat, 29 Nov 2014 00:00:00 +0000</pubDate>
+      <category>Uncategorized</category>
+      <description>if you want to create and submit form in drupal form then make sure you give submit action as self. then only you can use drupal&#x27;s form function.</description>
+    </item>
+    <item>
+      <title>Running Drupal 5.x on PHP 5.4.3</title>
+      <link>https://fuzzing.in/blog/running-drupal-5x-on-php-543.html</link>
+      <guid isPermaLink="true">https://fuzzing.in/blog/running-drupal-5x-on-php-543.html</guid>
+      <pubDate>Sat, 22 Nov 2014 00:00:00 +0000</pubDate>
+      <category>Uncategorized</category>
+      <description>Drupal5 does not support PHP 5.4.3 and for those who have sites which are based on drupal 5, this causes major headache. so some guys has wrote a patch which yo...</description>
+    </item>
+    <item>
+      <title>CVE-2014-4715 Analysis</title>
+      <link>https://fuzzing.in/blog/cve-2014-4715-analysis.html</link>
+      <guid isPermaLink="true">https://fuzzing.in/blog/cve-2014-4715-analysis.html</guid>
+      <pubDate>Fri, 11 Jul 2014 00:00:00 +0000</pubDate>
+      <category>0 day analysis</category>
+      <description>Its a integer overflow vulnerability in LZ4 &#x27;lz4.c&#x27;. if we see the patch at https://code.google.com/p/lz4/source/diff?spec=svn119&amp;amp;r=119&amp;amp;format=side&amp;amp;...</description>
+    </item>
+    <item>
+      <title>HeartBleed Vulnerability, CVE-2014-0160 Analysis</title>
+      <link>https://fuzzing.in/blog/heartbleed-vulnerability-cve-2014-0160-analysis.html</link>
+      <guid isPermaLink="true">https://fuzzing.in/blog/heartbleed-vulnerability-cve-2014-0160-analysis.html</guid>
+      <pubDate>Fri, 11 Apr 2014 00:00:00 +0000</pubDate>
+      <category>Uncategorized</category>
+      <description>Here is the packet:
+
+
+
+so whats the issue? lets look in to the patched code:
+
+if you look at the checks there are following checks:
+
+1. if (1 + 2 + 16 &amp;gt; s-&amp;g...</description>
+    </item>
+    <item>
+      <title>CVE-2013-4232 Analysis</title>
+      <link>https://fuzzing.in/blog/cve-2013-4232-analyis.html</link>
+      <guid isPermaLink="true">https://fuzzing.in/blog/cve-2013-4232-analyis.html</guid>
+      <pubDate>Sat, 05 Apr 2014 00:00:00 +0000</pubDate>
+      <category>Uncategorized</category>
+      <description>After long time i did some quick analysis. here are the details for CVE-2013-4232:
+
+&amp;nbsp;
+
+if you look at the patch here:
+
+https://github.com/willysr/SlackHack...</description>
+    </item>
+    <item>
+      <title>Sulley_l2 how to install on backtrack5</title>
+      <link>https://fuzzing.in/blog/sulleyl2-how-to-install-on-backtrack5.html</link>
+      <guid isPermaLink="true">https://fuzzing.in/blog/sulleyl2-how-to-install-on-backtrack5.html</guid>
+      <pubDate>Tue, 23 Apr 2013 00:00:00 +0000</pubDate>
+      <category>Uncategorized</category>
+      <description>1. set $PYTHONPATH to the sulley dir
+
+2. set $PATH to include python executable.
+
+3.Install libdnet. go to python dir and run python setup.py install
+
+&amp;nbsp;
+
+t...</description>
+    </item>
+    <item>
+      <title>CVE-2013-1488 </title>
+      <link>https://fuzzing.in/blog/cve-2013-1488.html</link>
+      <guid isPermaLink="true">https://fuzzing.in/blog/cve-2013-1488.html</guid>
+      <pubDate>Mon, 22 Apr 2013 00:00:00 +0000</pubDate>
+      <category>Uncategorized</category>
+      <description>bug fix is simple, remove the print code.
+@@ -516,7 +516,7 @@ public class DriverManager {
+*/
+try{
+while(driversIterator.hasNext()) {
+- println(&quot; Loading done b...</description>
+    </item>
+    <item>
+      <title>CVE-2013-0809 Analysis</title>
+      <link>https://fuzzing.in/blog/cve-2013-0809-analysis.html</link>
+      <guid isPermaLink="true">https://fuzzing.in/blog/cve-2013-0809-analysis.html</guid>
+      <pubDate>Fri, 12 Apr 2013 00:00:00 +0000</pubDate>
+      <category>0 day analysis</category>
+      <description>There are lots of fix in the code, should be self explantory:
+
+     1.1 --- a/src/share/classes/sun/awt/image/ByteComponentRaster.java	Tue Dec 04 14:02:08 2012 ...</description>
+    </item>
+    <item>
+      <title>Analyzing CVE-2012-6075 qemu: e1000 driver buffer overflow when processing large packets when SBP and LPE flags are disabled</title>
+      <link>https://fuzzing.in/blog/analyzing-cve-2012-6075-qemu-e1000-driver-buffer-overflow-when-processing-large-packets-when-sbp-and-lpe-flags-are-disabled.html</link>
+      <guid isPermaLink="true">https://fuzzing.in/blog/analyzing-cve-2012-6075-qemu-e1000-driver-buffer-overflow-when-processing-large-packets-when-sbp-and-lpe-flags-are-disabled.html</guid>
+      <pubDate>Thu, 11 Apr 2013 00:00:00 +0000</pubDate>
+      <category>0 day analysis</category>
+      <description>This is an interesting bug in qemu, although since its in a emulation software, it is not that critical in production environment[as far as i know, things might...</description>
+    </item>
+    <item>
+      <title>cve-2013-0641 analysis</title>
+      <link>https://fuzzing.in/blog/cve-2013-0641-analysis.html</link>
+      <guid isPermaLink="true">https://fuzzing.in/blog/cve-2013-0641-analysis.html</guid>
+      <pubDate>Wed, 10 Apr 2013 00:00:00 +0000</pubDate>
+      <category>0 day analysis</category>
+      <description>This is the shellcode execution part of cve-2013-0641:
+
+
+
+&amp;nbsp;</description>
+    </item>
+    <item>
+      <title>CVE-2012-1875 Analysis</title>
+      <link>https://fuzzing.in/blog/cve-2012-1875-analysis.html</link>
+      <guid isPermaLink="true">https://fuzzing.in/blog/cve-2012-1875-analysis.html</guid>
+      <pubDate>Sat, 06 Apr 2013 00:00:00 +0000</pubDate>
+      <category>0 day analysis</category>
+      <description>I wont be posting full analysis on this blog. here is how control jumps to the shellcode for this vulnerability:
+
+
+
+&amp;nbsp;
+
+Thanks,
+
+Hardik</description>
+    </item>
+    <item>
+      <title>CVE-2012-0003 Analysis</title>
+      <link>https://fuzzing.in/blog/cve-2012-0003-analysis.html</link>
+      <guid isPermaLink="true">https://fuzzing.in/blog/cve-2012-0003-analysis.html</guid>
+      <pubDate>Tue, 02 Apr 2013 00:00:00 +0000</pubDate>
+      <category>0 day analysis</category>
+      <description>This is how shellcode executes:
+
+</description>
+    </item>
+    <item>
+      <title>CVE-2013-1493 analysis.</title>
+      <link>https://fuzzing.in/blog/cve-2013-1493-analysis.html</link>
+      <guid isPermaLink="true">https://fuzzing.in/blog/cve-2013-1493-analysis.html</guid>
+      <pubDate>Thu, 21 Mar 2013 00:00:00 +0000</pubDate>
+      <category>0 day analysis</category>
+      <description>I have recived the sample from a friend of mine. some of them are highly obfuscated and some are not. when i tested them with my latest java version, they were ...</description>
+    </item>
+  </channel>
+</rss>
