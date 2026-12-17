@@ -14,7 +14,7 @@ window.blogPosts = [
         "date": "March 13, 2024",
         "read_time": "10 min read",
         "category": "Uncategorized",
-        "image": "",
+        "image": "/images/gen/x86x64-on-windows-arm-build.png",
         "link": "blog/x86x64-on-windows-arm-build.html"
     },
     {
@@ -23,7 +23,7 @@ window.blogPosts = [
         "date": "July 02, 2023",
         "read_time": "4 min read",
         "category": "Conference",
-        "image": "",
+        "image": "/images/gen/my-training-on-fuzzing-at-typhooncon23.png",
         "link": "blog/my-training-on-fuzzing-at-typhooncon23.html"
     },
     {
@@ -32,7 +32,7 @@ window.blogPosts = [
         "date": "August 26, 2022",
         "read_time": "4 min read",
         "category": "Uncategorized",
-        "image": "",
+        "image": "/images/gen/my-first-experience-at-defcon30.png",
         "link": "blog/my-first-experience-at-defcon30.html"
     },
     {
@@ -41,7 +41,7 @@ window.blogPosts = [
         "date": "November 23, 2021",
         "read_time": "1 min read",
         "category": "windbg, ttd",
-        "image": "",
+        "image": "/images/gen/analyzing-and-finding-root-cause-of-a-vulnerability-with-time-travel-debugging-with-windbg-preview.png",
         "link": "blog/analyzing-and-finding-root-cause-of-a-vulnerability-with-time-travel-debugging-with-windbg-preview.html"
     },
     {
@@ -50,7 +50,7 @@ window.blogPosts = [
         "date": "November 21, 2021",
         "read_time": "1 min read",
         "category": "Security",
-        "image": "",
+        "image": "/images/gen/fuzzing-with-libafl-understanding-and-running-libafl-forkserver-fuzzer.png",
         "link": "blog/fuzzing-with-libafl-understanding-and-running-libafl-forkserver-fuzzer.html"
     },
     {
@@ -59,7 +59,7 @@ window.blogPosts = [
         "date": "November 12, 2021",
         "read_time": "2 min read",
         "category": "Uncategorized",
-        "image": "",
+        "image": "/images/gen/my-fuzzing-workshop-contents-and-video-from-texas-cyber-summit-2021.png",
         "link": "blog/my-fuzzing-workshop-contents-and-video-from-texas-cyber-summit-2021.html"
     },
     {
@@ -68,7 +68,7 @@ window.blogPosts = [
         "date": "May 25, 2021",
         "read_time": "1 min read",
         "category": "Uncategorized",
-        "image": "",
+        "image": "/images/gen/my-fuzzing-workshop-video-from-grayhat-con-2020.png",
         "link": "blog/my-fuzzing-workshop-video-from-grayhat-con-2020.html"
     },
     {
@@ -77,7 +77,7 @@ window.blogPosts = [
         "date": "September 19, 2020",
         "read_time": "1 min read",
         "category": "Security",
-        "image": "",
+        "image": "/images/gen/fuzzing-with-afl-fuzzing-tcpdump-using-afl.png",
         "link": "blog/fuzzing-with-afl-fuzzing-tcpdump-using-afl.html"
     },
     {
@@ -86,7 +86,7 @@ window.blogPosts = [
         "date": "September 06, 2020",
         "read_time": "1 min read",
         "category": "Security",
-        "image": "",
+        "image": "/images/gen/fuzzing-with-winafl-fuzzing-a-simple-c-program-using-winafl-on-windows.png",
         "link": "blog/fuzzing-with-winafl-fuzzing-a-simple-c-program-using-winafl-on-windows.html"
     },
     {
@@ -95,7 +95,7 @@ window.blogPosts = [
         "date": "September 05, 2020",
         "read_time": "1 min read",
         "category": "fuzzing",
-        "image": "",
+        "image": "/images/gen/fuzzing-with-hongfuzz-fuzzing-a-simple-c-program.png",
         "link": "blog/fuzzing-with-hongfuzz-fuzzing-a-simple-c-program.html"
     },
     {
@@ -104,7 +104,7 @@ window.blogPosts = [
         "date": "August 30, 2020",
         "read_time": "1 min read",
         "category": "AFL",
-        "image": "",
+        "image": "/images/gen/fuzzing-with-afl-triaging-crashes-with-crashwalk-and-root-cause-analysis-with-gdb.png",
         "link": "blog/fuzzing-with-afl-triaging-crashes-with-crashwalk-and-root-cause-analysis-with-gdb.html"
     },
     {
@@ -113,7 +113,7 @@ window.blogPosts = [
         "date": "August 27, 2020",
         "read_time": "1 min read",
         "category": "Uncategorized",
-        "image": "",
+        "image": "/images/gen/common-types-of-vulnerabilities-and-afl-demo-using-a-sample-c-program.png",
         "link": "blog/common-types-of-vulnerabilities-and-afl-demo-using-a-sample-c-program.html"
     },
     {
@@ -122,7 +122,7 @@ window.blogPosts = [
         "date": "August 27, 2020",
         "read_time": "1 min read",
         "category": "Uncategorized",
-        "image": "",
+        "image": "/images/gen/fuzzing-a-simple-c-program-using-afl.png",
         "link": "blog/fuzzing-a-simple-c-program-using-afl.html"
     },
     {
@@ -131,7 +131,7 @@ window.blogPosts = [
         "date": "August 22, 2020",
         "read_time": "6 min read",
         "category": "Fuzzing",
-        "image": "",
+        "image": "/images/gen/fuzzing-ffmpeg-with-afl-on-ubuntu.png",
         "link": "blog/fuzzing-ffmpeg-with-afl-on-ubuntu.html"
     },
     {
@@ -140,7 +140,7 @@ window.blogPosts = [
         "date": "August 11, 2020",
         "read_time": "1 min read",
         "category": "Uncategorized",
-        "image": "",
+        "image": "/images/gen/notes-useful-git-commands.png",
         "link": "blog/notes-useful-git-commands.html"
     },
     {
@@ -149,7 +149,7 @@ window.blogPosts = [
         "date": "August 11, 2020",
         "read_time": "3 min read",
         "category": "Uncategorized",
-        "image": "",
+        "image": "/images/gen/notes-fuzzing-on-linux.png",
         "link": "blog/notes-fuzzing-on-linux.html"
     },
     {
@@ -158,7 +158,7 @@ window.blogPosts = [
         "date": "August 11, 2020",
         "read_time": "1 min read",
         "category": "Uncategorized",
-        "image": "",
+        "image": "/images/gen/winafl-useful-commands.png",
         "link": "blog/winafl-useful-commands.html"
     },
     {
@@ -167,7 +167,7 @@ window.blogPosts = [
         "date": "August 08, 2020",
         "read_time": "5 min read",
         "category": "Uncategorized",
-        "image": "",
+        "image": "/images/gen/fuzzing-afdko-with-afl-in-32bit-mode.png",
         "link": "blog/fuzzing-afdko-with-afl-in-32bit-mode.html"
     },
     {
@@ -176,7 +176,7 @@ window.blogPosts = [
         "date": "August 03, 2020",
         "read_time": "1 min read",
         "category": "Uncategorized",
-        "image": "",
+        "image": "/images/gen/using-pip-with-proxy.png",
         "link": "blog/using-pip-with-proxy.html"
     },
     {
@@ -185,7 +185,7 @@ window.blogPosts = [
         "date": "August 03, 2020",
         "read_time": "1 min read",
         "category": "Uncategorized",
-        "image": "",
+        "image": "/images/gen/aws-commands.png",
         "link": "blog/aws-commands.html"
     },
     {
@@ -194,7 +194,7 @@ window.blogPosts = [
         "date": "July 30, 2020",
         "read_time": "1 min read",
         "category": "Uncategorized",
-        "image": "",
+        "image": "/images/gen/enable-amp-disable-hyper-v-from-command-line.png",
         "link": "blog/enable-amp-disable-hyper-v-from-command-line.html"
     },
     {
@@ -203,7 +203,7 @@ window.blogPosts = [
         "date": "August 25, 2019",
         "read_time": "4 min read",
         "category": "Uncategorized",
-        "image": "",
+        "image": "/images/gen/hiring-people.png",
         "link": "blog/hiring-people.html"
     },
     {
@@ -212,7 +212,7 @@ window.blogPosts = [
         "date": "July 27, 2019",
         "read_time": "4 min read",
         "category": "coding",
-        "image": "",
+        "image": "/images/gen/fixing-winappdbg-to-display-symbols.png",
         "link": "blog/fixing-winappdbg-to-display-symbols.html"
     },
     {
@@ -221,7 +221,7 @@ window.blogPosts = [
         "date": "July 06, 2019",
         "read_time": "1 min read",
         "category": "Uncategorized",
-        "image": "",
+        "image": "/images/gen/windows-kernel-debugging.png",
         "link": "blog/windows-kernel-debugging.html"
     },
     {
@@ -230,7 +230,7 @@ window.blogPosts = [
         "date": "May 03, 2019",
         "read_time": "1 min read",
         "category": "Uncategorized",
-        "image": "",
+        "image": "/images/gen/winaflclient-library-targets-an-incompatible-api-version-and-should-be-re-compiled.png",
         "link": "blog/winaflclient-library-targets-an-incompatible-api-version-and-should-be-re-compiled.html"
     },
     {
@@ -248,7 +248,7 @@ window.blogPosts = [
         "date": "March 18, 2019",
         "read_time": "1 min read",
         "category": "0 day analysis",
-        "image": "",
+        "image": "/images/gen/cve-2019-0626-debugging.png",
         "link": "blog/cve-2019-0626-debugging.html"
     },
     {
@@ -257,7 +257,7 @@ window.blogPosts = [
         "date": "February 14, 2019",
         "read_time": "1 min read",
         "category": "Uncategorized",
-        "image": "",
+        "image": "/images/gen/downloading-samples-for-fuzzing.png",
         "link": "blog/downloading-samples-for-fuzzing.html"
     },
     {
@@ -275,7 +275,7 @@ window.blogPosts = [
         "date": "June 28, 2017",
         "read_time": "1 min read",
         "category": "Uncategorized",
-        "image": "",
+        "image": "/images/gen/debugging-dll-with-olly.png",
         "link": "blog/debugging-dll-with-olly.html"
     },
     {
@@ -284,7 +284,7 @@ window.blogPosts = [
         "date": "February 23, 2017",
         "read_time": "1 min read",
         "category": "Uncategorized",
-        "image": "",
+        "image": "/images/gen/vmware-installation-issueunable-to-generate-ssl-keys.png",
         "link": "blog/vmware-installation-issueunable-to-generate-ssl-keys.html"
     },
     {
@@ -293,7 +293,7 @@ window.blogPosts = [
         "date": "January 31, 2017",
         "read_time": "1 min read",
         "category": "Uncategorized",
-        "image": "",
+        "image": "/images/gen/running-vlc-in-debug-mode.png",
         "link": "blog/running-vlc-in-debug-mode.html"
     },
     {
@@ -311,7 +311,7 @@ window.blogPosts = [
         "date": "December 25, 2016",
         "read_time": "1 min read",
         "category": "Uncategorized",
-        "image": "",
+        "image": "/images/gen/compiling-and-testing-openssl.png",
         "link": "blog/compiling-and-testing-openssl.html"
     },
     {
@@ -320,7 +320,7 @@ window.blogPosts = [
         "date": "October 21, 2016",
         "read_time": "1 min read",
         "category": "Uncategorized",
-        "image": "",
+        "image": "/images/gen/get-rva-for-offset-in-exe.png",
         "link": "blog/get-rva-for-offset-in-exe.html"
     },
     {
@@ -329,7 +329,7 @@ window.blogPosts = [
         "date": "September 27, 2016",
         "read_time": "1 min read",
         "category": "Uncategorized",
-        "image": "",
+        "image": "/images/gen/dumping-flash-varbytearray-to-file.png",
         "link": "blog/dumping-flash-varbytearray-to-file.html"
     },
     {
@@ -338,7 +338,7 @@ window.blogPosts = [
         "date": "September 07, 2016",
         "read_time": "1 min read",
         "category": "Uncategorized",
-        "image": "",
+        "image": "/images/gen/compile-action-script-using-flex-sdk.png",
         "link": "blog/compile-action-script-using-flex-sdk.html"
     },
     {
@@ -347,16 +347,16 @@ window.blogPosts = [
         "date": "September 02, 2016",
         "read_time": "1 min read",
         "category": "Uncategorized",
-        "image": "",
+        "image": "/images/gen/analyzing-malicious-flash-using-flash-develop.png",
         "link": "blog/analyzing-malicious-flash-using-flash-develop.html"
     },
     {
         "title": "Car Maintenance Checklist",
-        "summary": "attached document have some good points to check while servicing your car:\u00a0Car checklist",
+        "summary": "attached document have some good points to check while servicing your car: Car checklist",
         "date": "June 27, 2016",
         "read_time": "1 min read",
         "category": "Uncategorized",
-        "image": "",
+        "image": "/images/gen/car-maintanance-checklist.png",
         "link": "blog/car-maintanance-checklist.html"
     },
     {
@@ -365,7 +365,7 @@ window.blogPosts = [
         "date": "April 14, 2016",
         "read_time": "1 min read",
         "category": "Uncategorized",
-        "image": "",
+        "image": "/images/gen/accessing-local-network-while-connected-to-vpn.png",
         "link": "blog/accessing-local-network-while-connected-to-vpn.html"
     },
     {
@@ -401,7 +401,7 @@ window.blogPosts = [
         "date": "March 14, 2016",
         "read_time": "2 min read",
         "category": "0 day analysis",
-        "image": "",
+        "image": "/images/gen/analysing-shellcode.png",
         "link": "blog/analysing-shellcode.html"
     },
     {
@@ -419,7 +419,7 @@ window.blogPosts = [
         "date": "January 02, 2016",
         "read_time": "1 min read",
         "category": "Uncategorized",
-        "image": "",
+        "image": "/images/gen/how-to-open-car-bonnet-if-hood-release-cable-is-broken.png",
         "link": "blog/how-to-open-car-bonnet-if-hood-release-cable-is-broken.html"
     },
     {
@@ -428,7 +428,7 @@ window.blogPosts = [
         "date": "December 19, 2015",
         "read_time": "1 min read",
         "category": "Uncategorized",
-        "image": "",
+        "image": "/images/gen/tension-headache.png",
         "link": "blog/tension-headache.html"
     },
     {
@@ -437,7 +437,7 @@ window.blogPosts = [
         "date": "December 03, 2015",
         "read_time": "1 min read",
         "category": "Uncategorized",
-        "image": "",
+        "image": "/images/gen/freeware-xml-editor.png",
         "link": "blog/freeware-xml-editor.html"
     },
     {
@@ -446,7 +446,7 @@ window.blogPosts = [
         "date": "November 29, 2015",
         "read_time": "1 min read",
         "category": "Uncategorized",
-        "image": "",
+        "image": "/images/gen/vinod-khosla-failure-does-not-matter-success-matters.png",
         "link": "blog/vinod-khosla-failure-does-not-matter-success-matters.html"
     },
     {
@@ -455,16 +455,16 @@ window.blogPosts = [
         "date": "November 21, 2015",
         "read_time": "1 min read",
         "category": "Uncategorized",
-        "image": "",
+        "image": "/images/gen/social-media-managment.png",
         "link": "blog/social-media-managment.html"
     },
     {
         "title": "file format analysis tools",
-        "summary": "offvis from microsoft:\u00a0http://www.microsoft.com/en-in/download/details.aspx?id=2096",
+        "summary": "offvis from microsoft: http://www.microsoft.com/en-in/download/details.aspx?id=2096",
         "date": "July 27, 2015",
         "read_time": "1 min read",
         "category": "Uncategorized",
-        "image": "",
+        "image": "/images/gen/file-format-analysis-tools.png",
         "link": "blog/file-format-analysis-tools.html"
     },
     {
@@ -473,7 +473,7 @@ window.blogPosts = [
         "date": "July 20, 2015",
         "read_time": "1 min read",
         "category": "Uncategorized",
-        "image": "",
+        "image": "/images/gen/protocol-readings.png",
         "link": "blog/protocol-readings.html"
     },
     {
@@ -482,7 +482,7 @@ window.blogPosts = [
         "date": "July 17, 2015",
         "read_time": "1 min read",
         "category": "Uncategorized",
-        "image": "",
+        "image": "/images/gen/generating-and-editing-pcaps.png",
         "link": "blog/generating-and-editing-pcaps.html"
     },
     {
@@ -491,7 +491,7 @@ window.blogPosts = [
         "date": "November 29, 2014",
         "read_time": "1 min read",
         "category": "Uncategorized",
-        "image": "",
+        "image": "/images/gen/drupal-50-form.png",
         "link": "blog/drupal-50-form.html"
     },
     {
@@ -500,16 +500,16 @@ window.blogPosts = [
         "date": "November 22, 2014",
         "read_time": "1 min read",
         "category": "Uncategorized",
-        "image": "",
+        "image": "/images/gen/running-drupal-5x-on-php-543.png",
         "link": "blog/running-drupal-5x-on-php-543.html"
     },
     {
         "title": "CVE-2014-4715 Analysis",
-        "summary": "Its a integer overflow vulnerability in\u00a0LZ4 'lz4.c'. if we see the patch at https://code.google.com/p/lz4/source/diff?spec=svn119&amp;r=119&amp;format=side&amp;...",
+        "summary": "Its a integer overflow vulnerability in LZ4 'lz4.c'. if we see the patch at https://code.google.com/p/lz4/source/diff?spec=svn119&amp;r=119&amp;format=side&amp;...",
         "date": "July 11, 2014",
         "read_time": "2 min read",
         "category": "0 day analysis",
-        "image": "",
+        "image": "/images/gen/cve-2014-4715-analysis.png",
         "link": "blog/cve-2014-4715-analysis.html"
     },
     {
@@ -523,11 +523,11 @@ window.blogPosts = [
     },
     {
         "title": "CVE-2013-4232 Analysis",
-        "summary": "After long time i did some quick analysis. here are the details for\u00a0CVE-2013-4232:\n\n&nbsp;\n\nif you look at the patch here:\n\nhttps://github.com/willysr/SlackHack...",
+        "summary": "After long time i did some quick analysis. here are the details for CVE-2013-4232:\n\n&nbsp;\n\nif you look at the patch here:\n\nhttps://github.com/willysr/SlackHack...",
         "date": "April 05, 2014",
         "read_time": "3 min read",
         "category": "Uncategorized",
-        "image": "",
+        "image": "/images/gen/cve-2013-4232-analyis.png",
         "link": "blog/cve-2013-4232-analyis.html"
     },
     {
@@ -536,7 +536,7 @@ window.blogPosts = [
         "date": "April 23, 2013",
         "read_time": "1 min read",
         "category": "Uncategorized",
-        "image": "",
+        "image": "/images/gen/sulleyl2-how-to-install-on-backtrack5.png",
         "link": "blog/sulleyl2-how-to-install-on-backtrack5.html"
     },
     {
@@ -545,7 +545,7 @@ window.blogPosts = [
         "date": "April 22, 2013",
         "read_time": "1 min read",
         "category": "Uncategorized",
-        "image": "",
+        "image": "/images/gen/cve-2013-1488.png",
         "link": "blog/cve-2013-1488.html"
     },
     {
@@ -554,7 +554,7 @@ window.blogPosts = [
         "date": "April 12, 2013",
         "read_time": "63 min read",
         "category": "0 day analysis",
-        "image": "",
+        "image": "/images/gen/cve-2013-0809-analysis.png",
         "link": "blog/cve-2013-0809-analysis.html"
     },
     {
@@ -563,12 +563,12 @@ window.blogPosts = [
         "date": "April 11, 2013",
         "read_time": "3 min read",
         "category": "0 day analysis",
-        "image": "",
+        "image": "/images/gen/analyzing-cve-2012-6075-qemu-e1000-driver-buffer-overflow-when-processing-large-packets-when-sbp-and-lpe-flags-are-disabled.png",
         "link": "blog/analyzing-cve-2012-6075-qemu-e1000-driver-buffer-overflow-when-processing-large-packets-when-sbp-and-lpe-flags-are-disabled.html"
     },
     {
         "title": "cve-2013-0641 analysis",
-        "summary": "This is the shellcode execution part of\u00a0cve-2013-0641:\n\n\n\n&nbsp;",
+        "summary": "This is the shellcode execution part of cve-2013-0641:\n\n\n\n&nbsp;",
         "date": "April 10, 2013",
         "read_time": "1 min read",
         "category": "0 day analysis",
