@@ -154,10 +154,6 @@ function initMobileMenu() {
 document.addEventListener('DOMContentLoaded', () => {
     setTimeout(() => {
         initMobileMenu();
-        const themeBtn = document.getElementById('theme-toggle');
-        if (themeBtn) {
-            themeBtn.addEventListener('click', toggleTheme);
-        }
         updateThemeIcons();
         const lastUpdatedSpan = document.getElementById('last-updated');
         if (lastUpdatedSpan) {
