@@ -230,43 +230,8 @@
                 <p class="text-lg text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">Delivered sessions — materials and recordings where available.</p>
             </div>
             <div class="max-w-3xl mx-auto">
-                <div class="border-l-2 border-gray-200 dark:border-gray-700 space-y-8 pl-8">
-                    <div class="relative">
-                        <div class="absolute -left-[41px] top-1 w-4 h-4 rounded-full bg-blue-600 border-4 border-white dark:border-gray-900"></div>
-                        <div class="text-xs font-mono text-gray-500 dark:text-gray-400 mb-1">October 6–8, 2026 · Kochi, India</div>
-                        <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-1">c0c0n — Practical Fuzzing on Linux (3-day training)</h3>
-                        <p class="text-gray-600 dark:text-gray-400 text-sm mb-2">Hands-on Linux fuzzing training delivered at c0c0n, Kerala's premier security conference.</p>
-                        <a href="https://c0c0n.org/practical-fuzzing-a-hands-on-learning-experience-for-uncovering-vulnerabilities-on-linux" target="_blank" class="text-blue-500 hover:underline text-sm">Training page →</a>
-                    </div>
-                    <div class="relative">
-                        <div class="absolute -left-[41px] top-1 w-4 h-4 rounded-full bg-blue-600 border-4 border-white dark:border-gray-900"></div>
-                        <div class="text-xs font-mono text-gray-500 dark:text-gray-400 mb-1">2024 · Seoul, South Korea</div>
-                        <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-1">POC (Power of Community) — Practical Fuzzing: From Zero to 0-Day</h3>
-                        <p class="text-gray-600 dark:text-gray-400 text-sm mb-2">Hands-on training covering coverage-guided fuzzing and binary instrumentation, from zero to 0-day.</p>
-                        <a href="https://powerofcommunity.net/training/2024/hardik-shah" target="_blank" class="text-blue-500 hover:underline text-sm">Training page →</a>
-                    </div>
-                    <div class="relative">
-                        <div class="absolute -left-[41px] top-1 w-4 h-4 rounded-full bg-blue-600 border-4 border-white dark:border-gray-900"></div>
-                        <div class="text-xs font-mono text-gray-500 dark:text-gray-400 mb-1">June 2023 · Seoul, South Korea</div>
-                        <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-1">TyphoonCon23 — Mastering Fuzzing (3-day training)</h3>
-                        <p class="text-gray-600 dark:text-gray-400 text-sm mb-2">Hands-on fuzzing training delivered at TyphoonCon, covering AFL, triage, and real-world targets.</p>
-                        <a href="blog/my-training-on-fuzzing-at-typhooncon23.html" class="text-blue-500 hover:underline text-sm">Recap and materials →</a>
-                    </div>
-                    <div class="relative">
-                        <div class="absolute -left-[41px] top-1 w-4 h-4 rounded-full bg-blue-600 border-4 border-white dark:border-gray-900"></div>
-                        <div class="text-xs font-mono text-gray-500 dark:text-gray-400 mb-1">March 2021 · Texas (virtual)</div>
-                        <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-1">Texas Cyber Summit — Fuzzing Open Source Software</h3>
-                        <p class="text-gray-600 dark:text-gray-400 text-sm mb-2">Workshop on fuzzing open-source software with AFL — slides and code released free.</p>
-                        <a href="blog/my-fuzzing-workshop-contents-and-video-from-texas-cyber-summit-2021.html" class="text-blue-500 hover:underline text-sm">Contents, slides and video →</a>
-                    </div>
-                    <div class="relative">
-                        <div class="absolute -left-[41px] top-1 w-4 h-4 rounded-full bg-blue-600 border-4 border-white dark:border-gray-900"></div>
-                        <div class="text-xs font-mono text-gray-500 dark:text-gray-400 mb-1">2020 · GrayHat Con</div>
-                        <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-1">GrayHat Con — Fuzzing on Linux with AFL (3+ hour workshop)</h3>
-                        <p class="text-gray-600 dark:text-gray-400 text-sm mb-2">Full workshop video covering fuzzing on Linux with AFL.</p>
-                        <a href="blog/my-fuzzing-workshop-video-from-grayhat-con-2020.html" class="text-blue-500 hover:underline text-sm">Watch the video →</a>
-                    </div>
-                </div>
+                <div id="past-list" class="border-l-2 border-gray-200 dark:border-gray-700 space-y-8 pl-8"></div>
+                <div id="past-pagination" class="flex justify-center mt-8"></div>
             </div>
         </section>
 
@@ -727,7 +692,55 @@
 
             // Sort
             if (sortValue === 'recent') {
-                // Upcoming trainings — add sessions here as {date:"June 15, 2027", title:"...", location:"...", url:"..."}
+                // Past deliveries — newest first. Add new sessions at the top of this array.
+            const pastTrainings = [
+                { date: "October 6–8, 2026", loc: "Kochi, India", title: "c0c0n — Practical Fuzzing on Linux (3-day training)", desc: "Hands-on Linux fuzzing training delivered at c0c0n, Kerala's premier security conference.", link: "https://c0c0n.org/practical-fuzzing-a-hands-on-learning-experience-for-uncovering-vulnerabilities-on-linux", linkText: "Training page", ext: true },
+                { date: "2024", loc: "Seoul, South Korea", title: "POC (Power of Community) — Practical Fuzzing: From Zero to 0-Day", desc: "Hands-on training covering coverage-guided fuzzing and binary instrumentation, from zero to 0-day.", link: "https://powerofcommunity.net/training/2024/hardik-shah", linkText: "Training page", ext: true },
+                { date: "June 2023", loc: "Seoul, South Korea", title: "TyphoonCon23 — Mastering Fuzzing (3-day training)", desc: "Hands-on fuzzing training delivered at TyphoonCon, covering AFL, triage, and real-world targets.", link: "blog/my-training-on-fuzzing-at-typhooncon23.html", linkText: "Recap and materials", ext: false },
+                { date: "2021", loc: "Munich, Germany", title: "BSides Munich — Fuzzing and Finding Vulnerabilities on Linux (3-hour workshop)", desc: "Workshop covering how fuzzers work, fuzzing types, and applying them to open-source software.", link: "https://2021.bsidesmunich.org/workshops/04-01_workshop-4", linkText: "Workshop page", ext: true },
+                { date: "March 2021", loc: "Texas (virtual)", title: "Texas Cyber Summit — Fuzzing Open Source Software", desc: "Workshop on fuzzing open-source software with AFL — slides and code released free.", link: "blog/my-fuzzing-workshop-contents-and-video-from-texas-cyber-summit-2021.html", linkText: "Contents, slides and video", ext: false },
+                { date: "2020", loc: "Delhi, India", title: "BSides Delhi — Finding Security Vulnerabilities with Fuzzing (workshop)", desc: "Fuzzing with AFL — finding security vulnerabilities through fuzzing on open-source targets.", link: "https://hardik05.wordpress.com/conference-talks-workshops", linkText: "Conference talks & workshops", ext: true },
+                { date: "2020", loc: "GrayHat Con", title: "GrayHat Con — Fuzzing on Linux with AFL (3+ hour workshop)", desc: "Full workshop video covering fuzzing on Linux with AFL.", link: "blog/my-fuzzing-workshop-video-from-grayhat-con-2020.html", linkText: "Watch the video", ext: false },
+            ];
+            const pastPerPage = 3;
+            let pastPage = 1;
+
+            function renderPast() {
+                const list = document.getElementById('past-list');
+                const controls = document.getElementById('past-pagination');
+                if (!list) return;
+                const totalPages = Math.ceil(pastTrainings.length / pastPerPage);
+                pastPage = Math.min(Math.max(1, pastPage), totalPages);
+                const slice = pastTrainings.slice((pastPage - 1) * pastPerPage, pastPage * pastPerPage);
+                list.innerHTML = slice.map(t => `
+                    <div class="relative">
+                        <div class="absolute -left-[41px] top-1 w-4 h-4 rounded-full bg-blue-600 border-4 border-white dark:border-gray-900"></div>
+                        <div class="text-xs font-mono text-gray-500 dark:text-gray-400 mb-1">${t.date} · ${t.loc}</div>
+                        <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-1">${t.title}</h3>
+                        <p class="text-gray-600 dark:text-gray-400 text-sm mb-2">${t.desc}</p>
+                        <a href="${t.link}" ${t.ext ? 'target="_blank"' : ''} class="text-blue-500 hover:underline text-sm">${t.linkText} →</a>
+                    </div>`).join('');
+
+                controls.innerHTML = '';
+                if (totalPages <= 1) return;
+                const nav = document.createElement('div');
+                nav.className = 'flex items-center gap-2';
+                const mk = (label, page, state) => {
+                    const btn = document.createElement('button');
+                    btn.innerHTML = label;
+                    if (state === 'active') btn.className = 'px-3 py-1 rounded-lg font-bold bg-blue-600 text-white';
+                    else if (state === 'disabled') { btn.className = 'px-3 py-1 rounded-lg font-bold text-gray-600 cursor-not-allowed'; btn.disabled = true; }
+                    else { btn.className = 'px-3 py-1 rounded-lg font-bold text-gray-400 hover:bg-gray-800 hover:text-white transition'; btn.onclick = () => { pastPage = page; renderPast(); }; }
+                    return btn;
+                };
+                nav.appendChild(mk('<i class="fas fa-chevron-left"></i>', Math.max(1, pastPage - 1), pastPage === 1 ? 'disabled' : 'prev'));
+                for (let i = 1; i <= totalPages; i++) nav.appendChild(mk(i, i, i === pastPage ? 'active' : 'page'));
+                nav.appendChild(mk('<i class="fas fa-chevron-right"></i>', Math.min(totalPages, pastPage + 1), pastPage === totalPages ? 'disabled' : 'next'));
+                controls.appendChild(nav);
+            }
+            renderPast();
+
+            // Upcoming trainings — add sessions here as {date:"June 15, 2027", title:"...", location:"...", url:"..."}
             const upcomingTrainings = [
                 // { date: "March 10, 2027", title: "Mastering Fuzzing — 3-day cohort", location: "Seoul", url: "contact.html" },
             ];
@@ -834,23 +847,57 @@
             renderPagination(totalPages);
         }
 
+        function pageNumbers(total, current) {
+            // window of pages with ellipsis: 1 … (c-1 c c+1) … total
+            const set = new Set([1, total, current - 1, current, current + 1]);
+            for (let i = 2; i <= 4; i++) { set.add(i); set.add(total - i); }
+            const list = [...set].filter(p => p >= 1 && p <= total).sort((a, b) => a - b);
+            const out = [];
+            let prev = 0;
+            for (const p of list) {
+                if (p - prev > 1) out.push('…');
+                out.push(p);
+                prev = p;
+            }
+            return out;
+        }
+
+        function pagerBtn(label, page, state) {
+            const btn = document.createElement('button');
+            btn.innerHTML = label;
+            if (state === 'active') {
+                btn.className = 'px-3 py-1 rounded-lg font-bold bg-emerald-600 text-white';
+            } else if (state === 'disabled') {
+                btn.className = 'px-3 py-1 rounded-lg font-bold bg-gray-800 text-gray-600 cursor-not-allowed';
+                btn.disabled = true;
+            } else {
+                btn.className = 'px-3 py-1 rounded-lg font-bold bg-gray-800 text-gray-400 hover:bg-gray-700 hover:text-white transition';
+                btn.onclick = () => { currentPage = page; renderWorkshops(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+            }
+            return btn;
+        }
+
         function renderPagination(totalPages) {
             const controls = document.getElementById('pagination-controls');
             controls.innerHTML = '';
-
             if (totalPages <= 1) return;
 
-            for (let i = 1; i <= totalPages; i++) {
-                const btn = document.createElement('button');
-                btn.textContent = i;
-                btn.className = `px-3 py-1 rounded-lg font-bold transition ${i === currentPage ? 'bg-emerald-600 text-white' : 'bg-gray-800 text-gray-400 hover:bg-gray-700'}`;
-                btn.onclick = () => {
-                    currentPage = i;
-                    renderWorkshops();
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
-                };
-                controls.appendChild(btn);
+            const nav = document.createElement('div');
+            nav.className = 'flex items-center gap-1 flex-wrap justify-center';
+
+            nav.appendChild(pagerBtn('<i class="fas fa-chevron-left"></i>', Math.max(1, currentPage - 1), currentPage === 1 ? 'disabled' : 'prev'));
+            for (const p of pageNumbers(totalPages, currentPage)) {
+                if (p === '…') {
+                    const span = document.createElement('span');
+                    span.textContent = '…';
+                    span.className = 'px-2 text-gray-500';
+                    nav.appendChild(span);
+                } else {
+                    nav.appendChild(pagerBtn(p, p, p === currentPage ? 'active' : 'page'));
+                }
             }
+            nav.appendChild(pagerBtn('<i class="fas fa-chevron-right"></i>', Math.min(totalPages, currentPage + 1), currentPage === totalPages ? 'disabled' : 'next'));
+            controls.appendChild(nav);
         }
 
         function copyLink(link, btn) {
