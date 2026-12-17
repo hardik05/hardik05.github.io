@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The mParivahan Fraud Machine: A Campaign Analysis | Fuzzing.in</title>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-82JZEHCFPE"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-82JZEHCFPE');
+    </script>
+    <meta name="description" content="Analysis of the mParivahan fraud campaign: 416 catalogued malicious samples, four loader families broken, a leaked builder pipeline, and a Firebase C2 economy.">
+    <meta name="keywords" content="Android Security, Malware Analysis, Reverse Engineering, ARM64 Assembly, Threat Intelligence, Cryptography, Banking Trojans, Firebase Abuse, Cybercrime Infrastructure">
+    <meta name="author" content="Hardik Shah">
+    <link rel="canonical" href="https://fuzzing.in/blog/mparivahan-ghostx-campaign-analysis.html">
+    
+    <!-- Open Graph -->
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="The mParivahan Fraud Machine: A Campaign Analysis | Fuzzing.in">
+    <meta property="og:description" content="Analysis of the mParivahan fraud campaign: 416 catalogued malicious samples, four loader families broken, a leaked builder pipeline, and a Firebase C2 economy.">
+    <meta property="og:image" content="https://fuzzing.in/images/mparivahan-cover.png">
+    <meta property="og:url" content="https://fuzzing.in/blog/mparivahan-ghostx-campaign-analysis.html">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:title" content="The mParivahan Fraud Machine: A Campaign Analysis | Fuzzing.in">
+    <meta property="twitter:description" content="Analysis of the mParivahan fraud campaign: 416 catalogued malicious samples, four loader families broken, a leaked builder pipeline, and a Firebase C2 economy.">
+    <meta property="twitter:image" content="https://fuzzing.in/images/mparivahan-cover.png">
+
+    <link rel="icon" href="../images/logo.jpg" type="image/jpeg">
+    
+    <!-- Tailwind CSS with Typography Plugin -->
+    <script src="https://cdn.tailwindcss.com?plugins=typography"></script>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = { 
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        };
+    </script>
+    <script src="../js/nav.js" defer></script>
+    
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        /* Custom scrollbar for code blocks */
+        pre::-webkit-scrollbar { height: 8px; }
+        pre::-webkit-scrollbar-track { background: #374151; border-radius: 4px; }
+        pre::-webkit-scrollbar-thumb { background: #6b7280; border-radius: 4px; }
+    </style>
+<style>
+article.prose table { display: block; max-width: 100%; overflow-x: auto; }
+article.prose figure { margin: 1.5em 0; }
+article.prose figcaption { font-size: 0.85rem; color: #6b7280; }
+</style>
+</head>
+<body class="py-4 md:py-10 px-2 bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100 transition-colors duration-300">
+
+    <!-- Header (Paths adjusted with ../ for subdirectory) -->
+    <header class="sticky top-0 z-50 bg-white/95 dark:bg-gray-900/95 backdrop-blur-sm border-b border-gray-200 dark:border-gray-800 transition-colors duration-300">
+        <div class="container mx-auto flex justify-between items-center p-4 md:p-6">
+            <a href="../index.html" class="flex items-center gap-3 text-3xl font-extrabold text-blue-500 tracking-widest">
+                <img src="../images/logo.jpg" alt="Fuzzing.in Logo" class="h-10 w-10 rounded-full object-cover border-2 border-blue-500">
+                FUZZING.IN
+            </a>
+            <nav class="hidden md:flex space-x-6 text-sm font-medium">
+                <a href="../index.html" class="hover:text-blue-400 transition">Home</a>
+                <a href="../trainings.html" class="hover:text-blue-400 transition">Trainings</a>
+                <a href="../blog.html" class="hover:text-blue-400 transition text-blue-400 font-bold">Blog</a>
+                <a href="../advisories.html" class="hover:text-blue-400 transition">Advisories</a>
+                <a href="../patents.html" class="hover:text-blue-400 transition">Patents</a>
+                <a href="../publications.html" class="hover:text-blue-400 transition">Publications</a>
+                <a href="../media.html" class="hover:text-blue-400 transition">Media</a>
+                <a href="../about.html" class="hover:text-blue-400 transition">About</a>
+                <a href="../contact.html" class="hover:text-blue-400 transition">Contact</a>
+                <a href="../contact.html" class="px-3 py-1 bg-emerald-600 text-white rounded-full hover:bg-emerald-500 transition shadow-md">Private Training</a>
+                <button id="theme-toggle" class="text-gray-500 dark:text-gray-300 hover:text-blue-400 transition ml-4">
+                    <i class="fas fa-moon theme-toggle-icon"></i>
+                </button>
+            </nav>
+            <button class="md:hidden text-2xl text-gray-900 dark:text-white"><i class="fas fa-bars"></i></button>
+        </div>
+    </header>
+
+    <main class="container mx-auto p-4 md:p-8 max-w-4xl">
+        
+        <!-- Breadcrumb / Back Link -->
+        <div class="mb-8">
+            <a href="../blog.html" class="text-blue-500 hover:text-blue-400 font-semibold flex items-center gap-2">
+                <i class="fas fa-arrow-left"></i> Back to Blog
+            </a>
+        </div>
+
+        <!-- Article Header -->
+        <header class="mb-10 text-center md:text-left">
+            <span class="inline-block px-3 py-1 bg-pink-100 dark:bg-pink-900/30 text-pink-600 dark:text-pink-400 rounded-full text-xs font-bold uppercase tracking-widest mb-4">
+                Threat Intelligence & Reverse Engineering
+            </span>
+            <h1 class="text-3xl md:text-5xl font-extrabold text-gray-900 dark:text-white mb-6 leading-tight">
+                The mParivahan Fraud Machine: A Campaign Analysis
+            </h1>
+            <div class="flex flex-wrap items-center gap-6 text-gray-500 dark:text-gray-400 text-sm">
+                <div class="flex items-center gap-2">
+                    <img src="../images/hardik.webp" alt="Author" class="w-8 h-8 rounded-full border border-gray-300 dark:border-gray-600 object-cover">
+                    <span class="font-medium text-gray-900 dark:text-gray-200">Hardik Shah</span>
+                </div>
+                <span class="hidden md:inline">•</span>
+                <div class="flex items-center gap-2">
+                    <i class="far fa-calendar-alt"></i>
+                    <span>December 17, 2026</span>
+                </div>
+                <span class="hidden md:inline">•</span>
+                <div class="flex items-center gap-2">
+                    <i class="far fa-clock"></i>
+                    <span>27 min read</span>
+                </div>
+                
+                <!-- Share Buttons -->
+                <div class="flex items-center gap-3 md:ml-auto">
+                    <a href="#" id="share-twitter" target="_blank" class="text-gray-500 hover:text-blue-400 transition text-lg" title="Share on Twitter">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="#" id="share-linkedin" target="_blank" class="text-gray-500 hover:text-blue-700 transition text-lg" title="Share on LinkedIn">
+                        <i class="fab fa-linkedin"></i>
+                    </a>
+                    <a href="#" id="share-facebook" target="_blank" class="text-gray-500 hover:text-blue-600 transition text-lg" title="Share on Facebook">
+                        <i class="fab fa-facebook"></i>
+                    </a>
+                    <a href="#" id="share-email" class="text-gray-500 hover:text-red-500 transition text-lg" title="Share via Email">
+                        <i class="fas fa-envelope"></i>
+                    </a>
+                    <button id="copy-link-btn" class="text-gray-500 hover:text-gray-900 dark:hover:text-white transition text-lg" title="Copy Link">
+                        <i class="fas fa-link"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Featured Image (Optional) -->
+        <div class="mb-10 rounded-xl overflow-hidden shadow-lg border border-gray-200 dark:border-gray-700">
+            <!-- FEATURED_IMAGE_START -->
+            <div class="bg-gray-100 dark:bg-gray-800 h-64 md:h-96 flex items-center justify-center text-gray-400">
+                <i class="fas fa-image text-6xl"></i>
+                <!-- <img src="../images/blog/your-image.jpg" alt="Cover Image" class="w-full h-full object-cover"> -->
+            </div>
+            <!-- FEATURED_IMAGE_END -->
+        </div>
+
+        <!-- Table of Contents -->
+        <div id="toc" class="hidden mb-10 p-6 bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700">
+            <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-4 border-b border-gray-200 dark:border-gray-700 pb-2">Table of Contents</h3>
+            <nav>
+                <ul id="toc-list" class="space-y-2 text-sm text-gray-600 dark:text-gray-300"></ul>
+            </nav>
+        </div>
+
+        <!-- Article Content -->
+        <!-- 'prose' class activates Tailwind Typography plugin -->
+        <article class="prose prose-lg prose-slate dark:prose-invert max-w-none">
+            <!-- CONTENT_START -->
+<p><strong>Author:</strong> Hardik Shah (<a href="https://fuzzing.in">fuzzing.in</a>)<br />
+<strong>Lab:</strong> Fuzzing.in Security &amp; Vulnerability Research Labs<br />
+<strong>Published:</strong> December 17, 2026<br />
+<strong>Scope:</strong> Campaign Analysis (October 17 – December 16, 2026)<br />
+<strong>Classification:</strong> TLP:CLEAR (publishable without restriction) &bull; Primary Forensic Source Research</p>
+<blockquote>
+<p><strong>Analytical Disclosure:</strong> Reverse engineering, static disassembly, Dalvik bytecode extraction, ARM64/ELF analysis, and large-scale evidence processing were accelerated with AI assistance. Every binary assertion, offset, key, and infrastructure claim in this report was verified against ground-truth artifacts.</p>
+</blockquote>
+<hr />
+<h2>Executive Summary</h2>
+<p>An industrialized Android fraud operation — tracked here as <strong>GhostX</strong>, assessed as the <strong>GhostBat</strong> family within a cluster documented by Group-IB (a commercial threat-intelligence firm) under the name "CyberDakait" — has been impersonating India's Ministry of Road Transport and Highways (<em>mParivahan</em>) and adjacent government services to monetize Indian mobile-banking users since at least October 2025. Key judgments from this analysis:</p>
+<ol>
+<li><strong>Scale and tempo.</strong> 416 samples were catalogued across our tracking windows — 171 through the October–November fast-churn period and 245 more between November 28 and December 12 — with disposable signing certificates minted on a ~32–40 minute cadence during active periods and lure brands rotating roughly every 48 hours.</li>
+<li><strong>Sophistication.</strong> The operation iterated through four field generations in under six weeks and at least four distinct loader families by mid-December, culminating in commercial-grade defenses: raw-packet forgery designed to blind Google Play Protect, decompiler bombs (payloads crafted to crash analysis tools), largely in-memory execution, and a packer (DPT-Shell) assembled entirely from open-source components.</li>
+<li><strong>The protection and packing layers are public.</strong> The protectors, packers, and obfuscators the operation consumes — CyberArmor (an open-source Jiagu clone), DPT-Shell, NP Manager — are free public projects misused downstream.</li>
+<li><strong>Compromise is total.</strong> Infected handsets can act as data sources, proxy exits, SMS gateways, and call-interception nodes. Capture modes range from real-time one-time-password (OTP) interception to multi-year full-inbox exfiltration; stolen value spans card numbers, UPI PINs (UPI is India's instant bank-transfer system; its PIN authorizes money movement), and — since mid-December — full netbanking credentials.</li>
+<li><strong>Active at time of writing.</strong> Both harvesting funnels were live through the final days of the investigation window. Infrastructure rotates on a 2–3 month panel lifecycle with deliberate counter-forensics.</li>
+</ol>
+<p>Identifiers, panel details, sample hashes, detection rules, and decrypted kit sources are withheld from this report pending responsible disclosure; indicators and detection rules are available to trusted defenders, banks, and CERT-In on request.</p>
+<h2>Introduction</h2>
+<p><em>mParivahan</em> is the Government of India's official citizen portal for road-transport and vehicle services — registration, licenses, and the e-Challan electronic traffic-fine payment system. That ubiquity is exactly what makes it effective bait: an official-looking SMS about a vehicle fine is plausible for tens of millions of Indian motorists, and a ₹10 "administrative fee" is a price almost no one questions.</p>
+<p>Between October 17 and December 16, 2026, we tracked the campaign that weaponizes that trust. This report analyzes the operation as a whole: how it is produced and distributed, how it monetizes victims, how its infrastructure is organized and defended, who it can be attributed to, and what defenders should do about it. It is based on static and dynamic analysis of attributed samples, first-party observation of the campaign's infrastructure during the window, and published third-party reporting where cited. Figures are investigation snapshots with item-level dates.</p>
+<p>So what can this operation actually do to a compromised handset? These capabilities and behaviors define the threat:</p>
+<ul>
+<li><strong>Blinds Google Play Protect:</strong> forges raw TCP/ICMP teardown packets over a local VPN interface, designed to force Play Protect into offline fallback (§4.1) — on-device scanning goes dark.</li>
+<li><strong>Pre-Unlock Persistence:</strong> Android's Direct Boot mode — device-encrypted storage contexts (<code>createDeviceProtectedStorageContext()</code>) — lets SMS interception run <em>before</em> first unlock after a reboot (message content rides in the broadcast intent, so no decryption is needed); pre-unlock USSD call-forwarding remains unverified — the telephony stack may gate outbound dialing until first unlock.</li>
+<li><strong>Victim Phones as Infrastructure:</strong> infected devices can serve as data sources, residential proxy exit nodes — a tunnel routing the criminal's traffic through the victim's phone, so bank logins originate from the victim's own carrier IP, SMS gateways that send scam messages <em>from other victims' phones</em>, and call-forwarding nodes (<code>*21*</code> USSD forwarding to mule numbers).</li>
+<li><strong>Commercial-Grade Evasion Supply Chain:</strong> The operation consumes a genuine malware-as-a-service supply chain — a multi-tenant protector service, an open-source packer (DPT-Shell), NP Manager (a popular Android app-modification tool) for control-flow obfuscation, decoy zip entries that crash analysis tooling, and 5,076-instruction decompiler bombs.</li>
+<li><strong>Panel Rotation OpSec:</strong> Firebase panels rotate on a 2–3 month lifecycle and are deliberately destroyed and replaced when retired.</li>
+</ul>
+<p>The rest of this report follows that structure: Sections 1–3 treat the operation as a system, its fraud model, and its evolution; Sections 4–5 dissect the technical anatomy and the open-source supply chain behind it; Sections 6–8 close with attribution, defender guidance, and verification methodology.</p>
+<hr />
+<h2>1. The Operation as a System</h2>
+<p>Viewed end-to-end rather than sample by sample, the campaign operates as an industrialized production pipeline with distinct functional roles:</p>
+<p><strong>Production.</strong> A builder pipeline emits fresh, uniquely signed droppers (small installer apps whose only job is to deliver the real payload) on a ~32–40 minute cadence during active windows (the fastest observed build-to-victim latency was <strong>31 minutes 51 seconds</strong> from certificate creation to lure SMS). Every build permutes Dalvik basic blocks with junk bytecode to defeat hash blacklisting while preserving semantics. The identity churn is cosmetic by design: 74 droppers share an identical perceptual hash of their app icon (dHash <code>f0f4a4c5d5acf8f0</code>) — the same tricolor Parivahan badge victims see during sideloading; identical hashes indicate a common source image rather than proof of a single builder.</p>
+<p><strong>Product lines.</strong> The same builder serves multiple lure verticals — mParivahan spellings (including a homoglyph (look-alike letter) variant <code>MPARlVAHAN</code>), ICICI/UCO/PNB banking, PM Yojana government schemes, electricity-meter updates, sextortion bait, Delhi Jal Board / TATA Power utilities — with the brand rotating roughly every 48 hours to keep antivirus detections between 3 and 23 of 74 engines (the VirusTotal scanner count).</p>
+<p><strong>Distribution.</strong> Targeted SMS dispatched via GSM SIM farms, backed by cloned government portals. An 8-byte affiliate identifier embedded in Generation-3 builds' ZIP end-of-central-directory (<code>PFM\x01</code> + ID) is consistent with affiliate tracking of distribution partners — the commission structure behind it is inferred, not observed.</p>
+<p><strong>The panel economy.</strong> Command and control (C2) runs on Firebase Real-Time Database (RTDB) panels with a 2–3 month lifecycle — each panel is deliberately destroyed and replaced when retired. Panels are administered through messaging-platform bots and carry per-deployment license keys.</p>
+<p><strong>Revenue.</strong> Two funnels run simultaneously: overlay phishing kits that capture card numbers, UPI PINs, and — since mid-December — full netbanking login credentials; and bulk SMS exfiltration that converts each infected handset into a multi-year archive of its owner's financial life. Both funnels were harvesting simultaneously through the final days of the window.</p>
+<hr />
+<h2>2. The Fraud Model: From SMS to Stolen Funds</h2>
+<h3>2.1 The 32-Minute Kill Chain</h3>
+<p>At 8:45 AM on a weekday, a commuter in Bengaluru gridlock receives:</p>
+<pre><code class="language-text">Sender: DZ-VPARIV
+&quot;Notice No. MH-882190: Camera recorded signal violation by your vehicle KA-XX-MW-XXXX
+on ORR Bellandur at 08:12 AM. Fine of ₹1,000 generated. Under MoRTH early-settlement
+incentive, pay ₹10 administrative fee within 60 minutes to revoke challan:
+https://echallan-parivahan-gov[.]in/pay&quot;
+</code></pre>
+<p>The lure cites a plausible vehicle registration number and a nearby junction. Whether the targeting data is genuinely correlated with the victim's movements — which would imply an upstream plate/traffic-data leak — or mass-generated with regional priors is unverified; the effect on the victim is identical either way. What follows is a 32-minute collapse from SMS to drained account (unrelated to §1's ~32-minute build cadence — the coincidence is just that):</p>
+<ol>
+<li><strong>08:48 — The Portal Lure</strong> — a pixel-perfect clone of the MoRTH e-Challan portal; "Pay Now" drops an APK.</li>
+<li><strong>08:51 — The Fake Play Store</strong> — the app suppresses sideload warnings with a forged Google Play installation screen ("Verified by Play Protect • 10M+ Downloads") and requests accessibility under a "Government Citizen Authentication" dialog — on Android 13+, sideloaded apps face an additional restricted-settings flow before accessibility can be enabled, and the fake dialogs walk the victim through exactly that.</li>
+<li><strong>08:53 — The Harvest</strong> — a ₹10 "fee" captures the victim's debit card; a cloned NPCI (India's retail-payments authority) keypad captures the UPI PIN; a wrong-PIN error loop deliberately harvests <em>multiple</em> PIN entries from the victim.</li>
+<li><strong>08:55 — Telecom Interception</strong> — the malware claims the default SMS-app role (role-confirmation dialog auto-confirmed via the accessibility service), the only app on modern Android permitted to abort inbound SMS broadcasts: it suppresses each bank SMS and omits it from the device's SMS store, so the message never reaches the victim's inbox (the carrier still logs normal delivery — nothing recoverable from the network side). Meanwhile USSD <code>*21*&lt;mule&gt;#</code> forwarding is dialed, with the USSD dialog masked by an overlay.</li>
+<li><strong>09:17 — The Quiet Drain</strong> — the operator authenticates into the bank <em>through the victim's own handset</em> over a WebSocket SOCKS5 tunnel, so the login originates from the victim's carrier IP and device fingerprint — designed to present no anomalous signals to fraud systems.</li>
+</ol>
+<p>What the victim sees at each step:</p>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4 my-6">
+  <figure class="m-0">
+    <img src="/images/mparivahan-shot-challan.png" alt="Fake e-Challan lookup screen presented by the malware" class="w-full rounded-lg border border-gray-200 dark:border-gray-700">
+    <figcaption class="text-xs text-gray-500 mt-2">The fake e-Challan lookup screen</figcaption>
+  </figure>
+  <figure class="m-0">
+    <img src="/images/mparivahan-shot-playstore.png" alt="Forged Google Play update screen claiming a critical security update" class="w-full rounded-lg border border-gray-200 dark:border-gray-700">
+    <figcaption class="text-xs text-gray-500 mt-2">The forged Play Store update screen</figcaption>
+  </figure>
+  <figure class="m-0">
+    <img src="/images/mparivahan-shot-card.png" alt="Card-capture form asking for card number, cardholder name, expiry and CVV" class="w-full rounded-lg border border-gray-200 dark:border-gray-700">
+    <figcaption class="text-xs text-gray-500 mt-2">The card-capture form behind the ₹10 fee</figcaption>
+  </figure>
+  <figure class="m-0">
+    <img src="/images/mparivahan-shot-upipin.png" alt="Spoofed NPCI UPI PIN keypad for a one-rupee sending prompt" class="w-full rounded-lg border border-gray-200 dark:border-gray-700">
+    <figcaption class="text-xs text-gray-500 mt-2">The spoofed NPCI UPI-PIN keypad</figcaption>
+  </figure>
+</div>
+
+<p><em>(Victim details in this composite prologue are anonymized; the underlying kill chain is reconstructed from field binaries.)</em></p>
+<h3>2.2 Two Capture Modes — and Why the Distinction Matters</h3>
+<p>The panels implement two distinct privacy-impact profiles, and conflating them inflates the "interception" story:</p>
+<ul>
+<li><strong>Real-time interception</strong> (the "Virtus" tier): captured messages begin at malware installation — the RAT sees only what arrives after it.</li>
+<li><strong>Full-inbox exfiltration</strong> (the fake-Binance funnel tier — a delivery chain that lures victims into a counterfeit crypto-exchange investment app whose deposit and payment screens harvest card and UPI-PIN credentials): the RAT exfiltrates the device's entire message history — bank alerts, know-your-customer (KYC) documents, health reports, and shop-ledger records that may reach back years. This is deeper privacy theft than interception, and it is what makes the funnel tier arguably the more damaging.</li>
+</ul>
+<p>Two early hypotheses were tested and <strong>withdrawn</strong> during this analysis. An apparent "mule account" network resolved to mostly legitimate payees, and an early high-value-victim estimate was rejected once the figure turned out to be a routine credit-balance memo on a bank statement, not money the criminal had taken. Publishing the corrected story matters more than the exciting one.</p>
+<h3>2.3 Victim Phones as Criminal Infrastructure</h3>
+<p>Command telemetry in the analyzed RAT builds shows infected phones operating as SMS gateways: banking exfiltration and bulk scam-SMS blasts built on known scam templates ("Zoom Meeting #Kairo Host") are <em>sent from other victims' phones</em>, which is how the campaign's outbound messages appear to come from personal numbers. Call-forwarding commands tie mule numbers to infected devices, executed with per-attempt confirmations. One automated SMS-bot variant actively extracts phone numbers from incoming SMS and queues sends — which answers how collectors source new victim numbers.</p>
+<p>A concrete example of the tempo this class of compromise enables: within about 80–90 minutes of installation, a handset can be walked through <em>attacker-set UPI-PIN change → ₹1 probe transaction → netbanking password reset → KYC data exposure via eKYC messages → wallet registrations</em>. It is this pattern — not any single victim — that bank fraud systems must be built to detect.</p>
+<hr />
+<h2>3. Campaign Evolution: Four Generations</h2>
+<h3>3.1 The Long Arc</h3>
+<p>Cluster analysis across 171 VirusTotal-catalogued samples shows the syndicate operating since at least October 2025 and executing four distinct architectural leaps. We track the operation as <strong>GhostX</strong> — an internal tracking designation; based on high-confidence command-set and schema overlap, we assess it as the same family Group-IB publicly documented as <strong>GhostBat</strong> inside their broader "CyberDakait" cluster:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Phase</th>
+<th style="text-align: left;">Period</th>
+<th style="text-align: left;">Samples</th>
+<th style="text-align: left;">Architecture</th>
+<th style="text-align: left;">Detection</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">1. Monolithic SpyNote</td>
+<td style="text-align: left;">Oct 2025 – Jan 2026</td>
+<td style="text-align: left;">32</td>
+<td style="text-align: left;">Stock SpyNote RAT (a widely sold commercial spying tool), 15–25 MB monoliths</td>
+<td style="text-align: left;">High (18–27 of 74)</td>
+</tr>
+<tr>
+<td style="text-align: left;">2. NextGen Phishing</td>
+<td style="text-align: left;">Feb – Jun 2026</td>
+<td style="text-align: left;">7</td>
+<td style="text-align: left;">NextGen mParivahan UI lures, fake DigiLocker dialogs</td>
+<td style="text-align: left;">Low volume (no detection value recorded)</td>
+</tr>
+<tr>
+<td style="text-align: left;">3. Split-Payload</td>
+<td style="text-align: left;">Jul – Sep 2026</td>
+<td style="text-align: left;">33</td>
+<td style="text-align: left;">Dropper + encrypted split APKs, PLG1/PBKDF2 in-memory DEX</td>
+<td style="text-align: left;">1–4 of 74</td>
+</tr>
+<tr>
+<td style="text-align: left;">4. Industrialized Blast</td>
+<td style="text-align: left;">Oct 2026</td>
+<td style="text-align: left;">99</td>
+<td style="text-align: left;">Native <code>libsysutil.so</code> cascade, Firebase failover, 40-min cert churn</td>
+<td style="text-align: left;">Low (analyst inference)</td>
+</tr>
+</tbody>
+</table>
+<p>The detection trajectory is the story: engine detections collapsed from 18–27 of 74 engines in the SpyNote era to single digits across the later generations. The adversary is not iterating on features; it is iterating on <em>evasiveness per build</em>.</p>
+<h3>3.2 The Four Field Generations (October 17 – November 27)</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Dimension</th>
+<th style="text-align: left;">Generation 1: Monolithic Dropper</th>
+<th style="text-align: left;">Generation 2: Multi-Split Package</th>
+<th style="text-align: left;">Generation 3: Native-Grade</th>
+<th style="text-align: left;">Generation 4: The Rebuild</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Primary Package</strong></td>
+<td style="text-align: left;"><code>mParivahanV1.104.apk</code> (5.0 MB)</td>
+<td style="text-align: left;"><code>mparivahan_urgitx_02e44e.apk</code> (11.1 MB)</td>
+<td style="text-align: left;"><code>mparivahan_nov18_e3fda5.apk</code> (6.0 MB)</td>
+<td style="text-align: left;"><code>mparivahan_nov26_*</code> specimens</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Packaging</strong></td>
+<td style="text-align: left;">Single APK shell (<code>com.urban.horoscope</code>)</td>
+<td style="text-align: left;">Multi-split container (<code>SPK1</code>), 48 Zip Slip paths</td>
+<td style="text-align: left;">In-memory ART execution (<code>PLG1</code>), zero-disk</td>
+<td style="text-align: left;">Fake-ONNX asset payload</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Native Engine</strong></td>
+<td style="text-align: left;"><code>libsysutil.so</code> (6.2 KB stub)</td>
+<td style="text-align: left;"><code>libzcekijfq.so</code> (8.5 KB) + <code>libzrmlzhkwo.so</code> (6.2 KB)</td>
+<td style="text-align: left;"><code>libdataproc_arm64.so</code> (34,024 B, 86-branch switch)</td>
+<td style="text-align: left;"><code>libpayload.so</code> multi-ABI</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Cryptography</strong></td>
+<td style="text-align: left;">Multi-pass XOR cascade</td>
+<td style="text-align: left;">Hardware modulo loop (<code>UDIV</code>/<code>MSUB</code>)</td>
+<td style="text-align: left;">NIST SP 800-38D AES-256-GCM over GF(2^128)</td>
+<td style="text-align: left;">Rolling XOR (32-byte key)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Evasion</strong></td>
+<td style="text-align: left;"><code>VpnService</code> sinkhole</td>
+<td style="text-align: left;">16 empty Dalvik type descriptors (decompiler crash)</td>
+<td style="text-align: left;">Active TCP RST+ACK forgery + ICMP unreachable</td>
+<td style="text-align: left;">5,076-instruction decompiler bombs</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>C2</strong></td>
+<td style="text-align: left;">HTTPS POST to dynamic domains</td>
+<td style="text-align: left;">Firebase Remote Config dead-drop</td>
+<td style="text-align: left;">Reverse SOCKS5 WebSocket proxy</td>
+<td style="text-align: left;">HMAC-authenticated REST panel</td>
+</tr>
+</tbody>
+</table>
+<p><em>Specialist detail — the short version: each generation made the malware harder to unpack and harder to detect.</em></p>
+<p>Figure 1 places the four field generations, the builder leak, and the December window on a single timeline.</p>
+<p><strong>Naming note:</strong> <em>Generations 1–4</em> are the chronological technology eras of the tracked campaign (monolithic → multi-split → native-grade → the late-November rebuild). The December loader families described in §4.4 — the rebuild-era XOR loaders, the vault-container loaders, the AES-filename family, and the DPT-Shell builds — are referred to by name rather than number. "Phase 4" in the cluster timeline above is the industrialized blast of October 2026, immediately preceding and overlapping the start of the tracking window.</p>
+<p><img alt="Figure 1 — GhostX/mParivahan campaign timeline, October 17 to December 16, 2026" src="/images/mparivahan-fig1-timeline.svg" /></p>
+<p><em>Figure 1: The investigation window — the four field generations (blue/orange/aqua/yellow), the builder-pipeline leak (pink), and the December loader-analysis window (green).</em></p>
+<hr />
+<h2>4. Technical Anatomy</h2>
+<p>This section summarizes what the malware actually does, at the depth defenders need.</p>
+<h3>4.1 Blinding Play Protect with Raw Packet Forgery</h3>
+<p>Generation 3's <code>VpnService</code> (class <code>gp</code>) synthesizes RFC 793-conformant TCP RST+ACK frames (<code>0x14</code>, window 0, sequence/acknowledge mirrored from the intercepted packet) directed at Play Protect's outbound TLS connections to <code>play.googleapis.com:443</code>. The kernel tears down the connection; Play Services is then expected to fall back to offline caching, blinding cloud-attenuated scanning — we assess this from the TCP state machine and did not separately re-verify a scan-miss on a Play-Protect-enabled device. A parallel helper forges ICMP Type 3 / Code 3 (port unreachable) frames — delivered to a QUIC/UDP socket these cause ECONNREFUSED, pushing the connection to fall back onto the TCP path the RST forgery is already tearing down. This is not a configuration toggle or a known abuse of <code>VpnService</code> APIs — it is hand-built packet forgery at the TUN layer (the virtual network interface Android creates for VPNs), and it is the enabling technique for everything else in the kill chain.</p>
+<h3>4.2 Containers, Decompiler Bombs, and Affiliate Tags</h3>
+<p>The Generation-2 dropper unpacks splits from a custom container validated against magic values (<code>MSP1</code>/<code>SPK1</code> — signature byte-patterns identifying a file format), carrying <strong>48 traversal-styled zip entries</strong> (<code>assets/../../../../data/data/...</code>) that function as analysis-tool crashers and decoys, plus <strong>16 empty Dalvik type descriptors</strong> that crash JADX/dexlib until patched. Generation 3 embeds a <code>PFM\x01</code> affiliate tag in the ZIP end-of-central-directory comment (§1). Stage-3 payloads execute through <code>InMemoryDexClassLoader</code> with PBKDF2-derived keys (10,000 iterations; seed UUID <code>c256ecf8-62d9-4821-b0e4-6cb0594fa7a1</code>) — no payload ever touches disk. Generation 3's 34 KB native engine (<code>libdataproc_arm64.so</code>) implements NIST SP 800-38D AES-256-GCM (GHASH over GF(2^128)) with the standard reduction polynomial and constant-time tag comparison, alongside <code>/proc/self/status</code> TracerPid anti-debugging.</p>
+<h3>4.3 Generation 4: Designed to Break Analysis Tooling</h3>
+<p>The November rebuild specifically targets analysts: <strong>5,076 poison method instructions</strong> and manipulated branch offsets crash JADX, CFR, and Androguard; the encrypted Stage-2 APK hides as <code>assets/onnx_model.bin</code> (15 MB, disguised as a machine-learning model); decoy HTML assets render fake "Google Play system update" screens; and the panel API authenticates every request with HMAC-SHA256 signatures. A parallel stealth-downloader vector spoofs the Huawei AppGallery and polls a direct-IP C2 for JSON tasking, decrypting payloads with PBKDF2-derived AES-256-CBC before installation — with the package-installer confirmation screens auto-tapped via the accessibility service (near-silent rather than truly silent: modern Android shows a system dialog for sideloaded installs).</p>
+<h3>4.4 December: The Builder Leak and the Cracked Loader Families</h3>
+<p>On December 4–5, fresh artifacts surfaced on VirusTotal with malware scores of ≈0 — <strong>the builder's own output</strong>, pre-detection builds leaked from its build machines. Static triage exposed the factory floor: the builder's hardcoded asset-decryption key, the C2 architecture shift (away from the REST panel toward Firebase RTDB plus messaging-bot exfiltration, with bot credentials fetched from the RTDB at runtime), and a fresh signing identity created December 5, 2026 — the actor re-keying mid-campaign.</p>
+<p>The leak turned every later sample into a solvable puzzle. Four loader families sat behind it:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Loader family</th>
+<th style="text-align: left;">Samples</th>
+<th style="text-align: left;">Container scheme</th>
+<th style="text-align: left;">Broken via</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Rebuild-era XOR loaders</td>
+<td style="text-align: left;"><code>com.sanaminfo.payload.installer</code> → <code>com.veltrix.documents</code></td>
+<td style="text-align: left;">32-byte rolling XOR, key assembled in native <code>.rodata</code></td>
+<td style="text-align: left;">Static <code>.rodata</code> reconstruction</td>
+</tr>
+<tr>
+<td style="text-align: left;">Vault-container loaders</td>
+<td style="text-align: left;"><code>iku.vxs.rueo.*</code> / "McAfee" batch / "ironwood" loaders</td>
+<td style="text-align: left;"><code>vault_payload_*</code> manifest keys → CRLX/SVLT containers, dual rolling XOR; McAfee batch = package-name-derived key → XOR → <strong>GZIP</strong></td>
+<td style="text-align: left;">Static decryptors</td>
+</tr>
+<tr>
+<td style="text-align: left;">AES-filename family</td>
+<td style="text-align: left;">TrafficChallan500 family</td>
+<td style="text-align: left;">AES-128-CBC keyed by <strong>SHA-1(asset basename)[:16]</strong>, zero IV; native cumulative-XOR string obfuscation (25,768 replayed ops)</td>
+<td style="text-align: left;">Native <code>.data</code> replay</td>
+</tr>
+<tr>
+<td style="text-align: left;">DPT-Shell builds</td>
+<td style="text-align: left;">Random-package DPT-Shell builds</td>
+<td style="text-align: left;">DPT-Shell: RC4 with per-build 16-byte key at ELF <code>.data</code> tail decrypting the <code>.bitcode</code> section; inner <code>assets/enc/</code> = AES-256-GCM</td>
+<td style="text-align: left;"><code>.bitcode</code> RC4 decrypt + emulator/Frida <code>Cipher.doFinal</code> hook</td>
+</tr>
+</tbody>
+</table>
+<p>Two lessons from this arc are worth adopting as standard practice — each initially produced a false "unbreakable" conclusion before being caught:</p>
+<ul>
+<li><strong>Decryptor bugs masquerade as strong crypto.</strong> A <code>cryptography</code>-library misuse (passing the GCM tag as the AAD parameter) and a Python <code>&gt;&gt;</code> vs Java <code>&gt;&gt;&gt;</code> arithmetic difference each produced "decryption failed" verdicts that looked like uncrackable layers. Verification must reproduce <em>success criteria</em> (valid magic bytes, sensible plaintext) — reproducing a failure proves nothing.</li>
+<li><strong>Never truncate a dex scan.</strong> Our pipeline's 600 KB/200 KB dex-truncation limits hid a campaign panel's C2 URL sitting at offset 2.29 MB of a 6.9 MB dex. The full-dex sweep is now mandatory.</li>
+</ul>
+<p>A note on deliberate asymmetry: sample-side cryptography and container formats are published here because defenders need them to process new samples; live-infrastructure identifiers are withheld for the opposite reason.</p>
+<h3>4.5 The DPT-Shell Packer, Identified</h3>
+<p>The DPT-Shell builds' stage-1 — the packer layer, the software that wraps and hides the real app — is a 737,824-byte stub with 2,061 functions: an in-memory ELF module loader, an ARM64 instruction relocator, <code>mprotect</code>+icache write primitives, TracerPid anti-debug, an <code>execve</code> hook, and a per-sample RC4-encrypted <code>.bitcode</code> region (entropy — statistical randomness — is near-maximum, 7.99, while the region is encrypted, dropping to 6.59 once the correct key is applied). The break came in two halves: the <code>.bitcode</code> RC4 layer fell to offline reverse-engineering of the packer's RC4 implementation, while the AES-encrypted <code>assets/enc/</code> layer required <strong>dynamic capture</strong> on a hardened emulator with DNS blackholed — hooking the crypto API as the app decrypted its own phishing pages. Stage-2's obfuscated strings resolved to DPT classloader log strings — identifying the packer as <strong><a href="https://github.com/luoye1999/DPT-Shell">DPT-Shell</a></strong> (open source), with the inner app obfuscated by NP Manager's control-flow confusion and wrapped by an "fudtool" stub that is a <strong>literal source-code derivative of CyberArmor's StubApp</strong>. Both stage-2 builds from December 14 and December 16 decrypt to a <strong>byte-identical 30,936-byte payload</strong> — per-sample variance is only the RC4 key and junk-asset names, a useful pivot for fleet-wide detection.</p>
+<hr />
+<h2>5. The Supply Chain Behind the Campaign</h2>
+<p>Cracking the payloads exposed the vendors — and the finding changes detection economics (Figure 2 maps the full chain): the fraud operation is assembled from <strong>public, free, open-source components</strong>, not a bespoke commercial "crypter" (a ready-made hiding service).</p>
+<p><img alt="Figure 2 — The mParivahan fraud supply chain: builder, protectors, distribution, device fleet, C2, harvest" src="/images/mparivahan-fig2-supply-chain.svg" /></p>
+<p><em>Figure 2: How public open-source tooling assembles into the fraud pipeline — from the builder and protector tiers through delivery, the infected fleet, the C2 panels, to the harvested value.</em></p>
+<h3>5.1 CyberArmor = Open-Source Jiagu Clone</h3>
+<p>Every CyberArmor sample we cracked (27+ builds) conformed to one schema, and the schema matched — byte-for-byte, magic-for-magic — the public GitHub repository <strong><code>VexoraWebServices/CyberArmor</code></strong> (MIT license, last commit July 29, 2026). The falsification chain, each link verified byte-exact against our cracked samples:</p>
+<ul>
+<li><code>CAP1</code>/<code>CADX</code> container magics verbatim in <code>DexPayload.kt</code>;</li>
+<li>asset-key derivation <code>SHA-256(DEK || "cyberarmor-assets")</code> at <code>HardeningPipeline.kt:250</code>;</li>
+<li>the KEK bake magic <code>CA1B0B1E5EC0DE4B...</code> ("KEK!v1") in <code>ShellPatcher.kt</code>;</li>
+<li>the leaked filename <code>dist_CM_ca_noptrace.apk</code> matching the CLI's <code>--anti-ptrace</code> flag — the operator's build command preserved in the artifact itself.</li>
+</ul>
+<p>CyberArmor is itself a homebrew clone of Qihoo 360's Jiagu protector (Jiagu itself is not part of this campaign), and its default profile leaves emulator/root detection <strong>off</strong> — which is precisely why our emulator-plus-Frida pipeline worked where it should have failed (we decline to describe detection-hardening steps here). The CyberArmor authors — like those of DPT-Shell and NP Manager — are not implicated in the fraud: each project is legitimate open-source software misused downstream.</p>
+<p>Consequence: any future CyberArmor-wrapped sample is statically decryptable with zero reverse engineering.</p>
+<h3>5.2 The ZYROX ENCRYPTER Build-Bot</h3>
+<p>A distinct wrapping identity auto-generates a fresh self-signed certificate <strong>per build</strong> under the fixed common name <code>CN=ZYROX ENCRYPTER</code> (20-year validity, entry renamed <code>ZYROX.RSA</code>). VT content-search on <code>"ZYROX.RSA"</code> shows continuous production December 5–16. ZYROX-wrapped artifacts observed in our corpus include game-cheat tooling (cheat communities around mobile games such as Free Fire) and fraud-branded lures — evidence of the clientele, not of the operator's intent: per-build auto-signing is consistent with an ordinary protection-service design, we make no assertion about the operator's intent, and their identity remains unknown to us. Among the observed customers, one is a third-party device-management "AI assistant"; no fraud use is demonstrated for that build — it is cited only as evidence that the service had non-fraudulent tenants alongside fraudulent ones. Whether <code>ZYROX ENCRYPTER</code> is an independent wrapping service or the protector service's own auto-signing identity was not conclusively separated in our analysis; resolving that operator's identity is the remaining open question in this supply chain.</p>
+<hr />
+<h2>6. Attribution: What We Can and Cannot Say</h2>
+<p>The question a reader will ask first: is this the same operation Group-IB described? Mostly yes. Attribution here proceeds from external correlation, then from what our own evidence supports — and what it does not.</p>
+<p><strong>External correlation.</strong> Group-IB's October 28, 2026 "CyberDakait" report clusters seven families (including <strong>GhostBat</strong> — assessed as this campaign) at 17,960 devices and 7.6 million stolen SMS across the seven-family cluster. Their published GhostBat command set (<code>checkLiveness</code>/<code>callForward</code>/<code>smsForward</code>/<code>KeyLogger</code>/<code>sendSms</code>) matches the command set recovered from our samples, and their Firebase SMS schema (<code>dateTime/sender/message/type</code>) matches the exfiltration schema in our samples exactly. The <code>fud2026.com</code> infrastructure they document shares the "fud" element of our "fudtool" vendor naming — a naming-similarity signal only; direct infrastructure linkage is unconfirmed. The victims documented in this analysis sit inside a cluster of this scale, which materially strengthens the case for platform and law-enforcement action.</p>
+<p><strong>Assessed with moderate-to-high confidence (not asserted as confirmed fact):</strong> one infrastructure cluster operates the "Virtus" SMS-RAT panel, the fake-Binance funnel panels, and the "Axyra"-family RAT panels, sharing kit pages, builder fingerprints across generations, and shared fraud-support infrastructure. At least two distinct operator identities appear across the panel tiers, and individual panels may be sub-leased.</p>
+<ul>
+<li>Operator identifiers — including messaging-platform accounts tied to the campaign — have been documented and reported through responsible-disclosure channels. They are withheld from this public report: naming suspect accounts before action is taken would tip actively counter-forensic operators and attach a permanent public accusation to self-declared aliases.</li>
+<li>Operator-control telemetry shows an attended operating style — long-polling command bots and live tasking. Detailed infrastructure profiling is withheld for the same reason.</li>
+<li>The builder/protector supply chain resolves to: CyberArmor (public OSS, vendor identified), DPT-Shell (public OSS), NP Manager (public tooling), fudtool (a CyberArmor source-code fork operated by an unidentified party separate from the CyberArmor maintainers), and the still-unidentified ZYROX ENCRYPTER build-bot operator.</li>
+</ul>
+<hr />
+<h2>7. Defender Guidance</h2>
+<h3>7.1 If You Are an Ordinary User</h3>
+<ul>
+<li>Never install an app from a link in an SMS — government agencies do not distribute apps or collect fines through SMS links.</li>
+<li>After a suspicious SMS, dial <code>*#21#</code>: unconditional call forwarding you did not set is this campaign's signature.</li>
+<li>Keep Google Play Protect on — but note this campaign is <em>designed</em> to defeat it (§4.1), so Play Protect alone is not a guarantee here.</li>
+<li>If your default messaging app changes without your action, treat the device as compromised.</li>
+</ul>
+<h3>7.2 MITRE ATT&amp;CK for Mobile Alignment</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Tactic</th>
+<th style="text-align: left;">Implementation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Initial Access</td>
+<td style="text-align: left;">e-Challan SMS lures delivering malicious apps (targeting correlation unverified — see §2.1)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Execution</td>
+<td style="text-align: left;">Default SMS-app takeover; Firebase Cloud Messaging (FCM) + RTDB polling tasking</td>
+</tr>
+<tr>
+<td style="text-align: left;">Persistence</td>
+<td style="text-align: left;">Direct Boot (DE-storage receivers pre-unlock); boot persistence, device-admin</td>
+</tr>
+<tr>
+<td style="text-align: left;">Defense Evasion</td>
+<td style="text-align: left;">Raw TCP RST forgery blinding Play Protect; obfuscated and packed payloads across generations</td>
+</tr>
+<tr>
+<td style="text-align: left;">Defense Evasion</td>
+<td style="text-align: left;">In-memory dex execution from the split-payload era onward</td>
+</tr>
+<tr>
+<td style="text-align: left;">Credential Access</td>
+<td style="text-align: left;">Accessibility keylogging; UPI-PIN overlay kits; netbanking credential forms (added mid-December)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Collection</td>
+<td style="text-align: left;">SMS and call-log collection — real-time interception vs full-inbox dump, per panel tier</td>
+</tr>
+<tr>
+<td style="text-align: left;">Command and Control</td>
+<td style="text-align: left;">WebSocket SOCKS5 tunneling; Firebase RTDB polling; messaging-bot long-polling</td>
+</tr>
+<tr>
+<td style="text-align: left;">Impact</td>
+<td style="text-align: left;">Carrier-IP proxied banking; ATM cardless cash-out; USSD call-forward fraud</td>
+</tr>
+</tbody>
+</table>
+<p><em>Mapped at the tactic level against ATT&amp;CK for Mobile; behaviors without a clean technique mapping are listed under their tactic only.</em></p>
+<h3>7.3 Incident Response Playbook</h3>
+<ol>
+<li><strong>Isolate:</strong> Remove the SIM or enable airplane mode — this terminates the SOCKS5 proxy channel and SMS-gateway role immediately.</li>
+<li><strong>Revoke telephony diverts:</strong> From another device, have the carrier issue <code>##002#</code> / <code>##21#</code> to cancel unconditional call forwarding (operators re-arm these remotely; verify with <code>*#21#</code>).</li>
+<li><strong>Safe Mode:</strong> Boot into Android Safe Mode to block third-party accessibility/VPN services and defeat the anti-uninstall lock before removal.</li>
+<li><strong>Assume full compromise:</strong> If a full-inbox panel had the device, treat <em>every</em> historical SMS (OTPs, KYC, addresses) as known to the attacker. Rotate banking credentials, re-register UPI, and check for unauthorized wallet/mandate registrations — compromises of this class have produced wallet registrations and UPI-PIN resets <em>by attackers</em> within about 90 minutes of install.</li>
+<li><strong>Report:</strong> File a report with CERT-In, I4C (cybercrime.gov.in), and the affected bank's fraud desk, citing this analysis.</li>
+</ol>
+<hr />
+<h2>8. Methodology &amp; Verification Receipts</h2>
+<ul>
+<li><strong>Tooling:</strong> Ghidra 12.2, JADX (with defusing patches), apktool, aapt2, OpenFirebase (read-only policy), REA reverse-engineering framework, large-scale evidence indexing and analysis, VirusTotal Hunting (content-search + re-scan), Android 13 arm64 emulator with anti-detection hardening and DNS blackholing, Frida 17.x.</li>
+<li><strong>Verification standard:</strong> every cryptographic claim was validated against decrypted ground truth (magic bytes, valid plaintext, or byte-identical cross-build comparison); every live-infrastructure claim against first-party read-only responses captured with timestamps. Devil's-advocate review ran <strong>before</strong> any finding was promoted to the report; falsified hypotheses are recorded inline (§2.2, §4.4) rather than silently dropped. All live-infrastructure observation was limited to endpoints that were publicly exposed and required no authentication; interaction was strictly read-only, used no operator credentials, modified no data, and retained only what was needed for platform and CERT-In notification.</li>
+<li><strong>AI disclosure:</strong> analysis was accelerated with AI assistance (Claude Opus / Google Gemini); all factual assertions were verified against artifacts per the standard above.</li>
+</ul>
+<hr />
+<h2>References</h2>
+<ol>
+<li>Group-IB — "CyberDakait" Android fraud cluster analysis, October 2026.</li>
+<li><a href="https://github.com/luoye1999/DPT-Shell">DPT-Shell</a> — open-source Android packer.</li>
+<li><a href="https://github.com/VexoraWebServices/CyberArmor">CyberArmor</a> — open-source APK protector.</li>
+<li>NIST SP 800-38D (GCM); RFC 793 (TCP); RFC 1928 (SOCKS5).</li>
+<li>Android Open Source Project — Direct Boot / File-Based Encryption.</li>
+</ol>
+<p><em>Corrections: confirmed factual errors will be corrected and noted on this page — reach the author via <a href="https://fuzzing.in">fuzzing.in</a>. Defenders, banks, and CERT-In may request campaign indicators through the same channel.</em></p>
+<!-- CONTENT_END -->
+        </article>
+
+        <!-- Tags & Share -->
+        <div class="mt-12 pt-8 border-t border-gray-200 dark:border-gray-700">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+                <div class="flex flex-wrap gap-2">
+                    <span class="text-sm font-semibold text-gray-500 dark:text-gray-400 mr-2">Tags:</span>
+                    <!-- TAGS_START -->
+                    <a href="#" class="px-3 py-1 bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 rounded-full text-sm hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-500 transition">Fuzzing</a>
+                    <a href="#" class="px-3 py-1 bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 rounded-full text-sm hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-500 transition">Security</a>
+                    <!-- TAGS_END -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Post Navigation -->
+        <!-- POST_NAVIGATION_START -->
+        <!-- POST_NAVIGATION_END -->
+
+        <!-- Related Posts -->
+        <div class="mt-16 border-t border-gray-200 dark:border-gray-700 pt-10">
+            <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-6">Related Posts</h3>
+            <div id="relatedPosts" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="bg-gray-100 dark:bg-gray-900 p-8 text-center border-t border-gray-200 dark:border-gray-800 mt-12 transition-colors duration-300">
+        <p class="text-gray-500 font-medium text-lg">
+            "Fuzzing is not magic; it's persistent, structured execution."
+        </p>
+        <div class="mt-4 flex justify-center space-x-6 text-2xl">
+            <a href="https://twitter.com/hardik05" target="_blank" class="text-gray-500 hover:text-blue-400 transition"><i class="fab fa-twitter"></i></a>
+            <a href="https://www.linkedin.com/in/hardik05" target="_blank" class="text-gray-500 hover:text-blue-400 transition"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#" class="text-gray-500 hover:text-blue-400 transition"><i class="fab fa-youtube"></i></a>
+            <a href="https://github.com/hardik05" target="_blank" class="text-gray-500 hover:text-blue-400 transition"><i class="fab fa-github"></i></a>
+        </div>
+        <div class="mt-6 text-gray-600 text-xs space-x-4">
+            <span>&copy; <span id="current-year">2024</span> Fuzzing.in</span>
+            <span id="last-updated"></span>
+            <a href="#" class="hover:text-gray-400">Terms</a>
+            <a href="#" class="hover:text-gray-400">Privacy</a>
+        </div>
+        <div class="mt-4 text-gray-500 dark:text-gray-400 text-xs max-w-2xl mx-auto">
+            Disclaimer: The views and opinions expressed on this website are Hardik's own and do not necessarily reflect the official policy or position of his current or previous employers.
+        </div>
+    </footer>
+
+    <script src="posts.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const currentTitle = document.querySelector('h1').innerText.trim();
+            const relatedContainer = document.getElementById('relatedPosts');
+            
+            if (!window.blogPosts || !relatedContainer) return;
+
+            // Get current category
+            const categoryEl = document.querySelector('header span.uppercase');
+            const currentCategory = categoryEl ? categoryEl.innerText.trim() : '';
+
+            // Filter posts
+            let related = window.blogPosts.filter(post => 
+                post.title !== currentTitle && 
+                post.category === currentCategory
+            );
+
+            // Fallback to recent if not enough related
+            if (related.length < 3) {
+                const recent = window.blogPosts.filter(post => post.title !== currentTitle && !related.includes(post));
+                related = related.concat(recent).slice(0, 3);
+            } else {
+                related = related.slice(0, 3);
+            }
+
+            relatedContainer.innerHTML = related.map(post => {
+                // Fix link for relative path (remove 'blog/' prefix)
+                const relativeLink = post.link.replace(/^blog\//, '');
+                
+                return `
+                <a href="${relativeLink}" class="block group">
+                    ${post.image ? `<div class="h-40 mb-4 overflow-hidden rounded-lg bg-gray-100 dark:bg-gray-800"><img src="${post.image}" alt="${post.title}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300"></div>` : '<div class="h-40 mb-4 overflow-hidden rounded-lg bg-gray-100 dark:bg-gray-800 flex items-center justify-center text-gray-400"><i class="fas fa-newspaper text-3xl"></i></div>'}
+                    <h4 class="font-bold text-gray-900 dark:text-white group-hover:text-blue-400 transition line-clamp-2">${post.title}</h4>
+                    <p class="text-sm text-gray-500 dark:text-gray-400 mt-2">${post.date}</p>
+                </a>
+            `}).join('');
+        });
+
+        // Table of Contents Generator
+        document.addEventListener('DOMContentLoaded', () => {
+            const article = document.querySelector('article');
+            const tocContainer = document.getElementById('toc');
+            const tocList = document.getElementById('toc-list');
+            
+            if (!article || !tocContainer || !tocList) return;
+
+            const headings = article.querySelectorAll('h2, h3');
+            
+            if (headings.length < 2) {
+                return; 
+            }
+
+            tocContainer.classList.remove('hidden');
+
+            headings.forEach((heading, index) => {
+                if (!heading.id) {
+                    heading.id = `heading-${index}`;
+                }
+
+                const li = document.createElement('li');
+                const a = document.createElement('a');
+                a.href = `#${heading.id}`;
+                a.textContent = heading.innerText;
+                a.className = heading.tagName === 'H3' ? 'ml-4 hover:text-blue-500 transition' : 'font-semibold hover:text-blue-500 transition';
+                
+                li.appendChild(a);
+                tocList.appendChild(li);
+            });
+        });
+
+        // Share Buttons Logic
+        document.addEventListener('DOMContentLoaded', () => {
+            const url = encodeURIComponent(window.location.href);
+            const title = encodeURIComponent(document.title);
+            
+            document.getElementById('share-twitter').href = `https://twitter.com/intent/tweet?text=${title}&url=${url}`;
+            document.getElementById('share-linkedin').href = `https://www.linkedin.com/sharing/share-offsite/?url=${url}`;
+            document.getElementById('share-facebook').href = `https://www.facebook.com/sharer/sharer.php?u=${url}`;
+            document.getElementById('share-email').href = `mailto:?subject=${title}&body=Check out this article: ${url}`;
+            
+            document.getElementById('copy-link-btn').addEventListener('click', () => {
+                navigator.clipboard.writeText(window.location.href).then(() => {
+                    const icon = document.querySelector('#copy-link-btn i');
+                    icon.className = 'fas fa-check text-emerald-500';
+                    setTimeout(() => {
+                        icon.className = 'fas fa-link';
+                    }, 2000);
+                });
+            });
+        });
+    </script>
+</body>
+</html>

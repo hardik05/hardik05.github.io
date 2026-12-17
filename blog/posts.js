@@ -1,5 +1,14 @@
 window.blogPosts = [
     {
+        "title": "The mParivahan Fraud Machine: A Campaign Analysis",
+        "summary": "Analysis of the mParivahan fraud campaign: 416 catalogued malicious samples, four loader families broken, a leaked builder pipeline, and a Firebase C2 economy.",
+        "date": "December 17, 2026",
+        "read_time": "27 min read",
+        "category": "Threat Intelligence & Reverse Engineering",
+        "image": "https://fuzzing.in/images/mparivahan-cover.png",
+        "link": "blog/mparivahan-ghostx-campaign-analysis.html"
+    },
+    {
         "title": "X86/X64 on Windows ARM build",
         "summary": "\n** These are some notes i have taken/prepared few years back while doing some research on x86/64 bit support on windows arm build. I could not finish it and then...",
         "date": "March 13, 2024",

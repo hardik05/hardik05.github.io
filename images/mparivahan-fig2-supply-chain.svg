@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="950" viewBox="0 0 1200 950" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <rect x="0" y="0" width="1200" height="950" rx="8" fill="#fcfcfb" stroke="rgba(11,11,11,0.10)"/>
+  <text x="80" y="46" font-size="20" font-weight="600" fill="#0b0b0b">The mParivahan fraud supply chain</text>
+  <text x="80" y="68" font-size="13" fill="#52514e">How public open-source tooling assembles into an industrial fraud operation</text>
+
+  <!-- Band 1 · BUILD · blue -->
+  <rect x="100" y="92" width="1000" height="96" rx="6" fill="#2a78d6" fill-opacity="0.10"/>
+  <rect x="100" y="92" width="4" height="96" fill="#2a78d6"/>
+  <text x="124" y="116" font-size="11" letter-spacing="1.5" fill="#52514e">BUILD</text>
+  <text x="124" y="140" font-size="17" font-weight="600" fill="#0b0b0b">Builder pipeline — four payload generations</text>
+  <text x="124" y="162" font-size="13" fill="#52514e">Rebuild-era XOR → vault containers → AES asset-keying → DPT-Shell · 32–40 min certificate churn</text>
+
+  <path d="M600 196 L600 216" stroke="#c3c2b7" stroke-width="2"/>
+  <path d="M592 214 L600 228 L608 214 Z" fill="#c3c2b7"/>
+
+  <!-- Band 2 · PROTECT · orange -->
+  <rect x="100" y="244" width="1000" height="96" rx="6" fill="#eb6834" fill-opacity="0.10"/>
+  <rect x="100" y="244" width="4" height="96" fill="#eb6834"/>
+  <text x="124" y="268" font-size="11" letter-spacing="1.5" fill="#52514e">PROTECT</text>
+  <text x="124" y="292" font-size="17" font-weight="600" fill="#0b0b0b">Protector / packer tier</text>
+  <text x="124" y="314" font-size="13" fill="#52514e">CyberArmor + fudtool fork (CAP1/CADX containers) · DPT-Shell (.bitcode RC4) · NP Manager control-flow confusion · ZYROX build-bot</text>
+
+  <path d="M600 348 L600 368" stroke="#c3c2b7" stroke-width="2"/>
+  <path d="M592 366 L600 380 L608 366 Z" fill="#c3c2b7"/>
+
+  <!-- Band 3 · DELIVER · aqua -->
+  <rect x="100" y="396" width="1000" height="96" rx="6" fill="#1baf7a" fill-opacity="0.10"/>
+  <rect x="100" y="396" width="4" height="96" fill="#1baf7a"/>
+  <text x="124" y="420" font-size="11" letter-spacing="1.5" fill="#52514e">DELIVER</text>
+  <text x="124" y="444" font-size="17" font-weight="600" fill="#0b0b0b">Smishing distribution</text>
+  <text x="124" y="466" font-size="13" fill="#52514e">e-Challan / mParivahan, banking, and utility lures via SMS SIM farms and cloned portals → silent PackageInstaller sessions</text>
+
+  <path d="M600 500 L600 520" stroke="#c3c2b7" stroke-width="2"/>
+  <path d="M592 518 L600 532 L608 518 Z" fill="#c3c2b7"/>
+
+  <!-- Band 4 · DEVICE FLEET · yellow -->
+  <rect x="100" y="548" width="1000" height="96" rx="6" fill="#eda100" fill-opacity="0.10"/>
+  <rect x="100" y="548" width="4" height="96" fill="#eda100"/>
+  <text x="124" y="572" font-size="11" letter-spacing="1.5" fill="#52514e">DEVICE FLEET</text>
+  <text x="124" y="596" font-size="17" font-weight="600" fill="#0b0b0b">Infected handsets — several hundred enumerated</text>
+  <text x="124" y="618" font-size="13" fill="#52514e">data source · residential SOCKS5 exit (victim-carrier IP) · SMS gateway (160 devices) · call-forward node (*21* USSD)</text>
+
+  <path d="M600 652 L600 672" stroke="#c3c2b7" stroke-width="2"/>
+  <path d="M592 670 L600 684 L608 670 Z" fill="#c3c2b7"/>
+
+  <!-- Band 5 · C2 · magenta -->
+  <rect x="100" y="700" width="1000" height="96" rx="6" fill="#e87ba4" fill-opacity="0.10"/>
+  <rect x="100" y="700" width="4" height="96" fill="#e87ba4"/>
+  <text x="124" y="724" font-size="11" letter-spacing="1.5" fill="#52514e">COMMAND &amp; CONTROL</text>
+  <text x="124" y="748" font-size="17" font-weight="600" fill="#0b0b0b">Firebase RTDB panels A–H + messaging-bot exfil</text>
+  <text x="124" y="770" font-size="13" fill="#52514e">five panels world-readable during the window · rebuild-era HMAC REST panel · 2–3 month panel lifecycle with deliberate rotation</text>
+
+  <path d="M600 804 L600 824" stroke="#c3c2b7" stroke-width="2"/>
+  <path d="M592 822 L600 836 L608 822 Z" fill="#c3c2b7"/>
+
+  <!-- Band 6 · HARVEST · green -->
+  <rect x="100" y="852" width="1000" height="72" rx="6" fill="#008300" fill-opacity="0.10"/>
+  <rect x="100" y="852" width="4" height="72" fill="#008300"/>
+  <text x="124" y="876" font-size="11" letter-spacing="1.5" fill="#52514e">HARVEST</text>
+  <text x="124" y="900" font-size="17" font-weight="600" fill="#0b0b0b">Stolen value: cards · UPI-PINs · netbanking credentials · ~464k SMS preserved as evidence</text>
+</svg>

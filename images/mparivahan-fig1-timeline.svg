@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="520" viewBox="0 0 1200 520" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <rect x="0" y="0" width="1200" height="520" rx="8" fill="#fcfcfb" stroke="rgba(11,11,11,0.10)"/>
+  <text x="80" y="46" font-size="20" font-weight="600" fill="#0b0b0b">GhostX / mParivahan campaign — investigation window</text>
+  <text x="80" y="68" font-size="13" fill="#52514e">October 17 – December 16, 2026 · field generations, builder-leak and panel-crack milestones</text>
+
+  <!-- month gridlines -->
+  <line x1="340" y1="96" x2="340" y2="470" stroke="#e1e0d9" stroke-width="1"/>
+  <line x1="860" y1="96" x2="860" y2="470" stroke="#e1e0d9" stroke-width="1"/>
+  <text x="80" y="492" font-size="12" fill="#898781" text-anchor="start">Oct 2026</text>
+  <text x="340" y="492" font-size="12" fill="#898781" text-anchor="middle">Nov 2026</text>
+  <text x="860" y="492" font-size="12" fill="#898781" text-anchor="middle">Dec 2026</text>
+
+  <!-- baseline axis -->
+  <line x1="60" y1="300" x2="1150" y2="300" stroke="#c3c2b7" stroke-width="2"/>
+
+  <!-- Generation 1 · Oct 17 · above · blue -->
+  <line x1="80" y1="294" x2="80" y2="252" stroke="#c3c2b7" stroke-width="1"/>
+  <circle cx="80" cy="300" r="6" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+  <text x="72" y="210" font-size="15" font-weight="600" fill="#0b0b0b">Generation 1 — monolithic dropper</text>
+  <text x="72" y="228" font-size="12.5" fill="#52514e">Single APK shell · XOR cascade</text>
+  <text x="72" y="244" font-size="11.5" fill="#898781">Oct 17</text>
+
+  <!-- Generation 2 · Nov 4 · below · orange -->
+  <line x1="392" y1="306" x2="392" y2="348" stroke="#c3c2b7" stroke-width="1"/>
+  <circle cx="392" cy="300" r="6" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/>
+  <text x="392" y="366" font-size="15" font-weight="600" fill="#0b0b0b" text-anchor="middle">Generation 2 — multi-split</text>
+  <text x="392" y="384" font-size="12.5" fill="#52514e" text-anchor="middle">SPK1 container · 48 Zip Slip paths</text>
+  <text x="392" y="400" font-size="11.5" fill="#898781">Nov 4</text>
+
+  <!-- Generation 3 · Nov 18 · above · aqua -->
+  <line x1="635" y1="294" x2="635" y2="252" stroke="#c3c2b7" stroke-width="1"/>
+  <circle cx="635" cy="300" r="6" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/>
+  <text x="635" y="210" font-size="15" font-weight="600" fill="#0b0b0b" text-anchor="middle">Generation 3 — native-grade</text>
+  <text x="635" y="228" font-size="12.5" fill="#52514e" text-anchor="middle">AES-256-GCM engine · Play Protect blinding</text>
+  <text x="635" y="244" font-size="11.5" fill="#898781" text-anchor="middle">Nov 18</text>
+
+  <!-- Generation 4 · Nov 24–27 · below · yellow -->
+  <line x1="765" y1="306" x2="765" y2="348" stroke="#c3c2b7" stroke-width="1"/>
+  <rect x="738" y="296" width="53" height="8" rx="4" fill="#eda100"/>
+  <text x="765" y="366" font-size="15" font-weight="600" fill="#0b0b0b" text-anchor="middle">Generation 4 — the rebuild</text>
+  <text x="765" y="384" font-size="12.5" fill="#52514e" text-anchor="middle">Decompiler bombs · fake-ONNX payload</text>
+  <text x="765" y="400" font-size="11.5" fill="#898781" text-anchor="middle">Nov 24–27</text>
+
+  <!-- Builder leak · Dec 4–5 · above · magenta -->
+  <line x1="923" y1="294" x2="923" y2="252" stroke="#c3c2b7" stroke-width="1"/>
+  <rect x="914" y="296" width="18" height="8" rx="4" fill="#e87ba4"/>
+  <text x="923" y="210" font-size="15" font-weight="600" fill="#0b0b0b" text-anchor="middle">Builder pipeline leak</text>
+  <text x="923" y="228" font-size="12.5" fill="#52514e" text-anchor="middle">Build-bot artifacts surface on VT</text>
+  <text x="923" y="244" font-size="11.5" fill="#898781" text-anchor="middle">Dec 4–5</text>
+
+  <!-- Crack/ops window · Dec 12–16 · below, lower stagger · green -->
+  <line x1="1095" y1="306" x2="1095" y2="424" stroke="#c3c2b7" stroke-width="1"/>
+  <rect x="1050" y="296" width="90" height="8" rx="4" fill="#008300"/>
+  <text x="1150" y="442" font-size="15" font-weight="600" fill="#0b0b0b" text-anchor="end">Cracks land · panels mapped</text>
+  <text x="1150" y="460" font-size="12.5" fill="#52514e" text-anchor="end">loader families broken · panels A–H enumerated</text>
+  <text x="1150" y="476" font-size="12.5" fill="#52514e" text-anchor="end">63 victim kits harvested in 48 h</text>
+  <text x="1150" y="492" font-size="11.5" fill="#898781" text-anchor="end">Dec 12–16</text>
+</svg>
